@@ -1,0 +1,74 @@
+<link href="/vendor/montserrat/montserrat.css" rel="stylesheet">
+<link href="/vendor/phosphor/regular.css" rel="stylesheet">
+<link href="/vendor/phosphor/fill.css" rel="stylesheet">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/colors.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/typography.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/radius.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/elevation.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/motion.css">
+<style>
+/* Scoped to this content candidate. No body, html or :root reset: the parent shell owns
+   the page. Theme is inherited from the nearest [data-theme] ancestor. */
+[data-ui-s9]{
+--c-orange:#F7941D;--c-green:#17A578;--c-grey:#616262;--c-dark:#333333;--c-red:#D32F2F;
+--s-page:#F5F4F2;--s-card:#FFFFFF;--s-sunk:#FAF9F7;--s-rail:#F1EFEC;
+--s-line:#E5E3DF;--s-line-2:#D2CFC9;--s-hover:#F6F5F2;
+--t-1:#333333;--t-2:#616262;--t-3:#8B8C8C;
+--tint-red:color-mix(in oklab,var(--c-red) 9%,var(--s-card));
+--tint-green:color-mix(in oklab,var(--c-green) 11%,var(--s-card));
+--tint-grey:color-mix(in oklab,var(--c-grey) 9%,var(--s-card));
+--tint-orange:color-mix(in oklab,var(--c-orange) 14%,var(--s-card));
+--on-orange:#333333;--c-focus:#333333;
+/* Golden ratio ladder, rule 8: 16px * phi^(n/2). Hairline exceptions: 1px, 1.5px. */
+--ft-0:9.9px;--ft-1:12.6px;--ft-2:16px;--ft-3:20.4px;--ft-4:25.9px;--ft-5:33px;--ft-6:41.9px;--ft-7:53.3px;--ft-8:67.8px;--ft-10:109.7px;--ft-12:177.5px;--ft-13:225.7px;--ft-14:287.1px;
+--sp-0:2.4px;--sp-1:3.8px;--sp-2:6.1px;--sp-3:9.9px;--sp-4:16px;--sp-5:25.9px;--sp-6:41.9px;--sp-7:67.8px;
+--lh-tight:1;--lh-body:1.272;--lh-loose:1.618;
+--r-1:2.4px;--r-2:3.8px;--hair:1px;--tick:1.5px;
+--ctl:var(--ft-6);
+--dur-ctl:140ms;--dur-content:220ms;
+font-family:Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--t-2);
+container-type:inline-size;
+}
+[data-theme="dark"] [data-ui-s9],[data-ui-s9][data-theme="dark"]{
+--s-page:#141414;--s-card:#1F1F1F;--s-sunk:#1A1A1A;--s-rail:#181818;
+--s-line:#303030;--s-line-2:#454545;--s-hover:#262626;
+--t-1:#F0EEEB;--t-2:#A9AAAA;--t-3:#7C7D7D;--c-red:#FF6B6B;
+--tint-red:color-mix(in oklab,var(--c-red) 15%,var(--s-card));
+--tint-green:color-mix(in oklab,var(--c-green) 20%,var(--s-card));
+--tint-grey:color-mix(in oklab,#FFFFFF 8%,var(--s-card));
+--tint-orange:color-mix(in oklab,var(--c-orange) 20%,var(--s-card));
+--c-focus:#F0EEEB;
+}
+[data-ui-s9] *,[data-ui-s9] *::before,[data-ui-s9] *::after{box-sizing:border-box}
+[data-ui-s9] button,[data-ui-s9] input{font-family:inherit;margin:0;padding:0;border:0;background:none;color:inherit}
+[data-ui-s9] h1,[data-ui-s9] h2,[data-ui-s9] h3,[data-ui-s9] p{margin:0}
+[data-ui-s9] *:focus-visible{outline:var(--sp-0) solid var(--c-focus);outline-offset:var(--sp-0);border-radius:var(--r-1)}
+[data-ui-s9] button[disabled]{cursor:not-allowed;opacity:.5}
+[data-ui-s9] [data-ui-row]:hover{background:var(--s-hover)}
+[data-ui-s9] [data-ui-row]{transition:background var(--dur-ctl) cubic-bezier(.2,0,.2,1)}
+/* Desktop: eight columns, one template shared by header and rows.
+   41.9 + 1.6fr + 109.7 + 1.2fr + 67.8 + 109.7 + 109.7 + 1.2fr, seven 16px gaps. */
+[data-ui-s9] [data-ui-grid]{display:grid;grid-template-columns:var(--ctl) minmax(0,1.6fr) var(--ft-10) minmax(0,1.2fr) var(--ft-8) var(--ft-10) var(--ft-10) minmax(0,1.2fr);gap:var(--sp-4);align-items:start}
+@container (max-width:1000px){
+[data-ui-s9] [data-ui-grid]{grid-template-columns:var(--ctl) minmax(0,1fr);row-gap:var(--sp-2)}
+[data-ui-s9] [data-ui-cell]{grid-column:2}
+[data-ui-s9] [data-ui-check]{grid-row:1 / span 7;align-self:start}
+[data-ui-s9] [data-ui-thead]{display:none !important}
+[data-ui-s9] [data-ui-cell="asset"]{order:-2}
+[data-ui-s9] [data-ui-cell="state"]{order:-1}
+[data-ui-s9] [data-ui-row] [data-ui-label]{display:block !important}
+[data-ui-s9] [data-ui-row] [data-ui-cell]{padding-top:var(--sp-2);border-top:var(--hair) solid var(--s-line)}
+[data-ui-s9] [data-ui-row] [data-ui-cell="asset"]{padding-top:0;border-top:0}
+[data-ui-s9] [data-ui-frame]{flex-direction:column !important}
+[data-ui-s9] [data-ui-filters]{flex:0 0 auto !important;width:auto !important;border-right:0 !important;border-bottom:var(--hair) solid var(--s-line)}
+[data-ui-s9] [data-ui-filter-groups]{flex-direction:row !important;flex-wrap:wrap}
+}
+@keyframes ui-s9-spin{to{transform:rotate(360deg)}}
+@keyframes ui-s9-pulse{0%,100%{opacity:.45}50%{opacity:.8}}
+@media (prefers-reduced-motion:reduce){
+[data-ui-s9] *,[data-ui-s9] *::before,[data-ui-s9] *::after{animation-duration:0s !important;animation-iteration-count:1 !important;transition-duration:0s !important}
+}
+</style>
+<script src="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/_ds_bundle.js"></script>

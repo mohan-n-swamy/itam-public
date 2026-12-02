@@ -1,0 +1,13 @@
+[Unit]
+Description=ITAM operations failure counts and gated external alert
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker exec itam-app node dist/jobs/ops-alert-run.js
+TimeoutStartSec=2min
+UMask=0077
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,39 @@
+{
+  "screen": "S16ProcurementAndPOs",
+  "verdict": "INLINE",
+  "confidence": "high",
+  "claim_tested": "the screen is INLINE — some sample content cannot be replaced by a subclass overriding methods, so it needs a design revision before it can be wired to live services",
+  "claim_result": "CONFIRMED",
+  "evidence": [
+    "No seed() or data() method exists (rules out SEAM). Full method list on the class: render, el, ns, redBadge, degradedLabel, activeLabel, groups, governance, pill, codeLine, stateCell, provisionalMark, cell, small, strong, poColumns, poRows, lineColumns, lineRows, waveColumns, waveRows, renderVals",
+    "FIXTURE_PROPS = {} at line 16 (empty) and PREVIEW = {\"width\":1440,\"height\":1200} at line 20 (pixel dims only) — no module-level sample array/text constant is interpolated, so COPY does not apply",
+    "Much sample content IS method-produced and overridable: renderVals() (line 974) supplies budget/gates/poFacts/invoiceFacts/provisionals/documents/reservations/waveBreakdown/catalogue/neverBought/definitions via this.vals(); poRows() (913), lineRows() (934), waveRows() (962), groups() (781), governance() (821)",
+    "line 52: {\"Slice: POs raised 1 July to 23 August 2026, ... As at 23 August 2026, 10:04 IST. ...\"} — JSX literal <p> in the hero, no T(v,...) lookup, no spread. Unreachable",
+    "lines 104/110/114: {\"RM\"} avatar, {\"Rohit Menon\"}, {\"IT lead, Bengaluru, signed in with SSO OAuth\"} — JSX literals in the signed-in-user block. Unreachable",
+    "lines 268/276/280/284: vendor-refusal callout — {\"This PO cannot be the raised...\"}, {\"Draft PO for 4 Windows laptops against Sarva Infotech, Hyderabad...\"} etc. Only vendorRefusalPill (renderVals) is overridable; the heading and three paragraphs are literals. Unreachable",
+    "line 300: <__DS.Card title={\"PO-2026-0119, Redington India, Bengaluru\"} subtitle={\"Raised 12 August 2026 by Rohit Menon against the replacement wave WAVE-2026-08...\"}> — pure literals, NO DcProps spread on this Card. Unreachable",
+    "line 472: Card subtitle {\"4 units reserved out of PO-2026-0119 and PO-2026-0121, as at 23 August 2026, 10:04 IST...\"} — literal, no spread. Unreachable",
+    "lines 555/559/563: {\"Release recorded: Arjun Varma did not start\"} and the {\"Released 21 August 2026, 16:40 IST by Rohit Menon, IT lead...\"} paragraph — literals in the reservations card footer. Unreachable",
+    "line 574: Card title {\"Replacement wave WAVE-2026-08\"} and subtitle — literal, no spread. Unreachable",
+    "line 623: {\"₹9,79,000\"} batch-total metric — JSX literal, while the per-SKU breakdown around it (line 590) IS fed by R(v,\" waveBreakdown \"). Unreachable",
+    "partial counter-evidence, does not rescue the screen: line 144 TopBar and line 290 Card place {...DcProps(R(v,\" topBarProps \"/\" tableCardProps \"))} AFTER their literal title/subtitle props, so a renderVals() override that adds title/subtitle to those two val objects WOULD shadow the literals at 144 and 290. Every other cited literal has no such spread"
+  ],
+  "sample_content": [
+    { "kind": "baked-date", "example": "line 52 hero slice paragraph 'Slice: POs raised 1 July to 23 August 2026 ... As at 23 August 2026, 10:04 IST.'", "reachable_by_subclass": false },
+    { "kind": "person-name", "example": "line 104 {\"RM\"}, line 110 {\"Rohit Menon\"}, line 114 {\"IT lead, Bengaluru, signed in with SSO OAuth\"} (signed-in user block)", "reachable_by_subclass": false },
+    { "kind": "refusal", "example": "lines 268/276/280/284 vendor-suspension refusal callout text (only the pill, vendorRefusalPill at renderVals line 992, is overridable)", "reachable_by_subclass": false },
+    { "kind": "record-header", "example": "line 300 Card title 'PO-2026-0119, Redington India, Bengaluru' + subtitle 'Raised 12 August 2026 by Rohit Menon ... WAVE-2026-08' (no DcProps spread)", "reachable_by_subclass": false },
+    { "kind": "baked-date", "example": "line 472 Card subtitle '4 units reserved out of PO-2026-0119 and PO-2026-0121, as at 23 August 2026, 10:04 IST.'", "reachable_by_subclass": false },
+    { "kind": "person-name", "example": "lines 555/559 'Release recorded: Arjun Varma did not start' / 'Released 21 August 2026, 16:40 IST by Rohit Menon, IT lead...'", "reachable_by_subclass": false },
+    { "kind": "record-header", "example": "line 574 Card title 'Replacement wave WAVE-2026-08' + subtitle (no spread)", "reachable_by_subclass": false },
+    { "kind": "money", "example": "line 623 batch-total metric {\"₹9,79,000\"} (the surrounding waveBreakdown rows at 590 ARE overridable)", "reachable_by_subclass": false },
+    { "kind": "baked-date", "example": "line 290 Card subtitle '9 POs raised 1 July to 23 August 2026, four cities...' — literal, but {...DcProps(R(v,\" tableCardProps \"))} spread FOLLOWS it, so a renderVals() override adding subtitle to tableCardProps shadows it", "reachable_by_subclass": true },
+    { "kind": "money", "example": "budget rows ₹48,00,000/₹18,64,000/₹17,93,000/₹11,43,000 + remainingWorking (renderVals lines 998-1004)", "reachable_by_subclass": true },
+    { "kind": "record-header", "example": "poFacts 'Redington India'/'PO-2026-0119'/'₹9,79,000' (renderVals 1012-1019)", "reachable_by_subclass": true },
+    { "kind": "person-name", "example": "reservations Nikhil Bhat / Anitha Rao / Arjun Varma with facts and notes (renderVals 1042-1103)", "reachable_by_subclass": true },
+    { "kind": "money", "example": "poRows() values ₹9,79,000 / ₹2,12,000 / ₹1,30,000 / ₹4,72,000 / ₹2,95,000 / ₹0 (lines 913-922)", "reachable_by_subclass": true },
+    { "kind": "money", "example": "lineRows() unit/line prices (934-941), waveRows() prices (962-971), waveBreakdown (1105-1110), catalogue prices (1112-1117)", "reachable_by_subclass": true },
+    { "kind": "other", "example": "documents list, provisionals, invoiceFacts, gates evidence, definitions panel (renderVals)", "reachable_by_subclass": true }
+  ],
+  "wiring_note": "Confirmed INLINE. There is no seed()/data() seam and no module-level sample constant. A subclass overriding renderVals()/poRows()/lineRows()/waveRows()/groups()/governance() can wire nearly all record data — the tables, fact rows, reservations, catalogue and definitions all flow through this.vals(). What no override reaches except by rewriting render() itself: the hero slice paragraph (52), the signed-in user block (104/110/114), the vendor-refusal callout (268-284), the Card titles/subtitles at 300, 472 and 574 (pure literals, no DcProps spread), the release-recorded note (555-563) and the ₹9,79,000 batch total (623). Two literals are technically shadowable — the TopBar (144) and PO-table Card (290) title/subtitle — because their DcProps spread sits after the literal props, so a renderVals() override adding those keys wins; that does not change the verdict. The wired screen would still print a fake user, a fake PO headline, a fake refusal story, a fake release note and a fake batch total, so the design needs revision (bind these as vals keys, like tableCardProps already is) before live wiring. The file's own definitions panel says as much: NEEDS_LIVE_WIRE is written wherever a live integer is not yet assigned."
+}

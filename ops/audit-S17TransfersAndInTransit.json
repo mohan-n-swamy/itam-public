@@ -1,0 +1,22 @@
+{
+  "screen": "S17TransfersAndInTransit",
+  "claim": "Screen is INLINE — sample content baked into render()'s JSX cannot be replaced by a subclass overriding methods; needs a design revision before wiring to live services.",
+  "verdict": "NOT_REFUTED",
+  "confidence": "high",
+  "evidence": [
+    "Class shape verified: `class S17TransfersAndInTransit extends DCLogic` (line 245) has exactly three members — `render()` (line 246, one monolithic ~1200-line JSX method), `renderVals()` (line 1456, ends line 1746), and helper `dot()` — plus module-level sample constants (TRANSFERS at ~line 100, DEFINITIONS, NLW). No `seed()` or `data()` anywhere in the file.",
+    "Data path verified in web/src/dc-runtime.ts:194-196 — `vals()` returns `{ ...this.props, ...this.renderVals() }` and `render()` opens with `const v = this.vals()` (line 247). renderVals() is the only designed data override point, and it feeds only `R(v, \"...\")` / `T(v, \"...\")` holes.",
+    "All eight cited literals verified present, hardcoded as bare JSX string-expression children (`{\"...\"}`), NOT bound through R/T and therefore not reachable via renderVals():",
+    "  line 273  — placeholder={\"Scan a tag, or type a serial or REQ-2026-00417\"} (Input attr literal; value/onChange ARE bound via R(v,\"searchValue\")/R(v,\"onSearch\") but the placeholder is not)",
+    "  line 283  — {\"Meera Raghavan\"} (header identity)",
+    "  line 287  — {\"IT asset ops, Bengaluru, Metro Central hub. Signed in with SSO OAuth.\"} (header subline)",
+    "  line 424  — {\". Committed transport cost on open courier bookings, 3 bookings not yet invoiced: \"} (sits between bound T(v,\"transitBookValue\") and T(v,\"transitCommitted\") holes — the neighbours are overridable, this literal is not)",
+    "  line 428  — {\"Evidence: 11 purchase records, 3 courier bookings\"} (anchor text inside <a href=\"#\">)",
+    "  line 632  — {\"Title: age in transit by transfer... read 23 August 2026, 09:40 IST.\"} (chart figcaption)",
+    "  line 746  — {\"Step one, units from Metro Central hub stock at custody state 0110\"}",
+    "  line 954  — {\"Inbound worklist at Delhi, Northside lab\"}",
+    "No finer-grained template-method hooks exist: no renderHeader(), renderPlaceholder(), renderChart(), renderTimeline(), or similar. render() is the single wholesale method.",
+    "Technical note on the one candidate refutation: a subclass COULD technically override `render()` itself, since it is an ordinary prototype method. But that is rewriting the entire ~1200-line template wholesale — it is not a data-layer override and preserves none of the screen; it is the design revision the claim demands, executed by copy-paste. The only override the runtime designs for is renderVals() (dc-runtime.ts comment: 'renderVals() is the view model'), and it demonstrably cannot reach any of the eight literals."
+  ],
+  "consequence": "Wiring this screen to live services cannot be done by supplying a view model; the header identity, search placeholder, chart footnote, evidence anchor text, and several step/worklist captions are compile-time copy. Either the literals must become bound holes resolved from renderVals(), or render() must be decomposed into overridable section methods."
+}

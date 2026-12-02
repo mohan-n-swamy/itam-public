@@ -1,0 +1,17 @@
+services:
+  itam-db:
+    image: postgres:16-alpine
+    container_name: itam-db
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - itam-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U itam -d itam"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  itam-db-data:

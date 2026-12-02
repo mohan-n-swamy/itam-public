@@ -1,0 +1,67 @@
+{
+  "screen": "S3ReportAnIssue",
+  "verdict": "INLINE",
+  "confidence": "high",
+  "evidence": [
+    "render() { const v = this.vals() ... } — the Step-1/Step-2 picker, the sent-confirmation panel and the header are built directly in render() with string-literal children, not behind T(v,...) lookups",
+    "line 212: <__DS.Radio name={\"asset\"} value={\"mac\"} label={\"MacBook Air M2, 13 inch\"} ...> — the entire 7-asset picker is hardcoded JSX: labels at 212, 250, 288, 324, 362, 394, 426; spec captions at 218, 256, 294, 330, 368, 400, 432",
+    "line 218: {\"Apple M2, 8 GB memory, 256 GB SSD. Serial FVFXK2Q9Q6L4. Age 2 years 7 months.\"} — config/serial/age baked into the render tree",
+    "line 160: {\"Priya Ramesh, Inside Sales, Bengaluru HQ. Signed in with SSO OAuth.\"} — signed-in identity as a JSX literal in the header",
+    "line 172: {\"... As at 23 August 2026, 09:40 IST.\"} — as-at date baked in the slice card (same date repeated at 578 inside the service-history source note, and at 862 inside renderVals' defsSources, which IS overridable)",
+    "line 176: {\"3 items held by you, 4 items at your location.\"} — counts baked in the render body",
+    "line 684: {\"FLT-2026-01184\"} — confirmation reference literal in the sent panel; line 716: {\"23 August 2026, 09:41 IST\"} — sent timestamp literal",
+    "Badge literals in the picker and history cards, none behind vals(): \"Overdue by 4 days\" (275), \"Lemon signal raised\" (349, 563), \"Below minimum spec bar\" (237), \"Loaner issue\" (269), \"0120 Issued to person\" (225, 263, 301), \"0130 Issued to location\" (337, 375, 407, 439), \"In coverage\" (231, 343, 445), \"Out of coverage\" (307, 381), \"Coverage not recorded\" (413), \"Triage pending\" (735), \"Repair flow 03, code NEEDS_LIVE_WIRE\" (741), \"1 photo attached\" (617), \"Taken 23 August 2026, 09:38 IST.\" (622)",
+    "Coverage/lemon badge TONES are baked too ({\"tone\":\"danger\"} at 274, {\"tone\":\"success\"} at 230/342/444) — even the conditional gating (R(v,\" lemon \") at 555) is overridable, but the words and tones it gates are not",
+    "Module constant ASSETS (lines 25-112) is read ONLY inside renderVals() (line 785 onward): pickName/pickSerial/pickCustody/coverageLine/coverageNote/loanerLine/loanerNext/repairs/historyHeadline all flow through T(v,...) at 467, 479, 487, 493, 505, 509, 523, 534-546, 692-724 — so all of that IS reachable by a subclass overriding renderVals()",
+    "dc-runtime.ts lines 187-196: the only data plumbing on DCLogic is vals() = { ...props, ...renderVals() } — there is no seed()/data()/content() seam; literals written directly in render() bypass both",
+    "The only override that reaches the JSX literals is render() itself, i.e. copying and rewriting the entire generated screen body — exactly what the never-edit header (lines 1-6) forbids"
+  ],
+  "sample_content": [
+    {
+      "kind": "person-name",
+      "example": "{\"Priya Ramesh, Inside Sales, Bengaluru HQ. Signed in with SSO OAuth.\"} (line 160, JSX literal)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "baked-date",
+      "example": "\"As at 23 August 2026, 09:40 IST.\" (line 172) and \"read at 23 August 2026, 09:40 IST.\" (line 578); \"23 August 2026, 09:41 IST\" sent stamp (716); \"Taken 23 August 2026, 09:38 IST.\" (622)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "count-or-total",
+      "example": "{\"3 items held by you, 4 items at your location.\"} (line 176)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "serial-or-config",
+      "example": "Picker spec captions: \"Apple M2, 8 GB memory, 256 GB SSD. Serial FVFXK2Q9Q6L4. Age 2 years 7 months.\" (218) and the six siblings at 256, 294, 330, 368, 400, 432",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "Radio labels \"MacBook Air M2, 13 inch\" / \"Dell Latitude 3440\" / \"Dell P2422H monitor, 24 inch\" / \"HP LaserJet MFP M428fdw printer\" / \"Ubiquiti U6-Pro access point, desk row 4\" / \"Hikvision dome camera, reception corridor\" / \"Hikvision DS-7608NI recorder, server room\" (212, 250, 288, 324, 362, 394, 426) plus their value={\"mac\"|\"dell\"|...} keys",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "badge",
+      "example": "\"Overdue by 4 days\" (275), \"Lemon signal raised\" (349, 563), \"Below minimum spec bar\" (237), \"Loaner issue\" (269), custody/coverage badges (225, 231, 263, 301, 307, 337, 343, 375, 381, 407, 413, 439, 445), \"Triage pending\" (735)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "reference",
+      "example": "{\"FLT-2026-01184\"} (line 684)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "person-name",
+      "example": "pickName/pickSerial/pickCustody/coverageLine/coverageNote/loanerLine/loanerNext/repairs/historyHeadline/symptomSent — all via T(v,...) from renderVals(); ASSETS (25-112) is read only at line 785",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "other",
+      "example": "defs / defsNotes / defsSources (848-862), including the as-at date inside defsSources — renderVals() return values",
+      "reachable_by_subclass": true
+    }
+  ],
+  "wiring_note": "No seed()/data() seam. dc-runtime.ts gives a subclass exactly two override points that matter: renderVals() (reached via this.vals(), which merges props under it) and render() itself. The coverage/loaner/history cards, the sent-panel asset facts, the symptom echo and the definitions panel all read T(v,...), so a renderVals() override can wire live asset, coverage, loaner, repair and confirmation-description data — the module constant ASSETS is consumed only inside renderVals() and never touches the JSX directly. But the Step-1 asset picker (7 radios with labels, values, spec captions and badge rows), the header identity line, the as-at date in the slice card, the counts line, the confirmation reference FLT-2026-01184, the sent timestamp, and every custody/coverage/lemon/overdue badge are string literals sitting directly in the render() JSX. vals()/renderVals() cannot reach them; the only override that can is render(), which means copying the whole generated screen body — precisely the edit the never-edit header forbids. A wired screen would still list Priya Ramesh's seven sample assets, the sample counts, and a fabricated ticket reference."
+}

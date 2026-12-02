@@ -1,0 +1,73 @@
+<link href="/vendor/montserrat/montserrat.css" rel="stylesheet">
+<link href="/vendor/phosphor/regular.css" rel="stylesheet">
+<link href="/vendor/phosphor/fill.css" rel="stylesheet">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/colors.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/typography.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/radius.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/elevation.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/motion.css">
+<style>
+/* Scoped to this content candidate. No body, html or :root reset: the parent shell owns
+   the page. Theme is inherited from the nearest [data-theme] ancestor. */
+[data-ui-s8]{
+--c-orange:#F7941D;--c-green:#17A578;--c-grey:#616262;--c-dark:#333333;--c-red:#D32F2F;
+--s-page:#F5F4F2;--s-card:#FFFFFF;--s-sunk:#FAF9F7;--s-rail:#F1EFEC;
+--s-line:#E5E3DF;--s-line-2:#D2CFC9;--s-hover:#F6F5F2;
+--t-1:#333333;--t-2:#616262;--t-3:#8B8C8C;
+--tint-red:color-mix(in oklab,var(--c-red) 9%,var(--s-card));
+--tint-green:color-mix(in oklab,var(--c-green) 11%,var(--s-card));
+--tint-grey:color-mix(in oklab,var(--c-grey) 9%,var(--s-card));
+--tint-orange:color-mix(in oklab,var(--c-orange) 14%,var(--s-card));
+--on-orange:#333333;--c-focus:#333333;
+/* Golden ratio ladder, rule 8: 16px * phi^(n/2). Hairline exceptions: 1px, 1.5px. */
+--ft-0:9.9px;--ft-1:12.6px;--ft-2:16px;--ft-3:20.4px;--ft-4:25.9px;--ft-5:33px;--ft-6:41.9px;--ft-7:53.3px;--ft-8:67.8px;--ft-10:109.7px;--ft-12:177.5px;--ft-13:225.7px;--ft-14:287.1px;
+--sp-0:2.4px;--sp-1:3.8px;--sp-2:6.1px;--sp-3:9.9px;--sp-4:16px;--sp-5:25.9px;--sp-6:41.9px;--sp-7:67.8px;
+--lh-tight:1;--lh-body:1.272;--lh-loose:1.618;
+--r-1:2.4px;--r-2:3.8px;--hair:1px;--tick:1.5px;
+--ctl:var(--ft-6);
+font-family:Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--t-2);
+}
+[data-theme="dark"] [data-ui-s8],[data-ui-s8][data-theme="dark"]{
+--s-page:#141414;--s-card:#1F1F1F;--s-sunk:#1A1A1A;--s-rail:#181818;
+--s-line:#303030;--s-line-2:#454545;--s-hover:#262626;
+--t-1:#F0EEEB;--t-2:#A9AAAA;--t-3:#7C7D7D;--c-red:#FF6B6B;
+--tint-red:color-mix(in oklab,var(--c-red) 15%,var(--s-card));
+--tint-green:color-mix(in oklab,var(--c-green) 20%,var(--s-card));
+--tint-grey:color-mix(in oklab,#FFFFFF 8%,var(--s-card));
+--tint-orange:color-mix(in oklab,var(--c-orange) 20%,var(--s-card));
+--c-focus:#F0EEEB;
+}
+[data-ui-s8] *,[data-ui-s8] *::before,[data-ui-s8] *::after{box-sizing:border-box}
+[data-ui-s8] button,[data-ui-s8] input{font-family:inherit;margin:0;padding:0;border:0;background:none;color:inherit}
+[data-ui-s8] ul{margin:0;padding:0;list-style:none}
+[data-ui-s8] h1,[data-ui-s8] h2,[data-ui-s8] h3,[data-ui-s8] p{margin:0}
+[data-ui-s8] *:focus-visible{outline:var(--sp-0) solid var(--c-focus);outline-offset:var(--sp-0);border-radius:var(--r-1)}
+[data-ui-s8] button[disabled]{cursor:not-allowed;opacity:.5}
+[data-ui-s8] [data-ui-row]:hover{background:var(--s-hover)}
+[data-ui-s8]{container-type:inline-size}
+/* Desktop: five columns. The row grid and the header grid share one template. */
+/* Desktop floor: 41.9 + 0 + 0 + 109.7 + 0 + 225.7 + 5 gaps (80) + 16 left = 473px, plus a
+   177.5px queue nav = 651px, well under the 1000px stacking breakpoint. Text columns wrap
+   rather than hold a minimum. The actions track holds four 41.9px controls and three
+   6.1px gaps (186px) on one line. */
+[data-ui-s8] [data-ui-grid]{display:grid;grid-template-columns:var(--ctl) minmax(0,1.2fr) minmax(0,1.6fr) var(--ft-10) minmax(0,1fr) var(--ft-13);gap:var(--sp-4);align-items:center}
+[data-ui-s8] [data-ui-queues]{flex:0 0 var(--ft-12) !important;width:var(--ft-12)}
+/* Narrow: the same row, stacked. Cells wrap, the header row hides, the count leads. */
+@container (max-width:1000px){
+[data-ui-s8] [data-ui-grid]{grid-template-columns:var(--ctl) minmax(0,1fr);grid-auto-rows:auto;row-gap:var(--sp-2)}
+[data-ui-s8] [data-ui-cell="measure"]{grid-column:2;order:-1}
+[data-ui-s8] [data-ui-cell="actions"]{grid-column:2;justify-content:flex-start !important}
+[data-ui-s8] [data-ui-cell="ladder"],[data-ui-s8] [data-ui-cell="what"],[data-ui-s8] [data-ui-cell="who"]{grid-column:2}
+[data-ui-s8] [data-ui-check]{grid-row:1 / span 5;align-self:start}
+[data-ui-s8] [data-ui-thead]{display:none !important}
+[data-ui-s8] [data-ui-queues]{flex:0 0 auto !important;width:auto;flex-direction:row !important;overflow-x:auto;flex-wrap:nowrap;border-right:0 !important;border-bottom:var(--hair) solid var(--s-line)}
+[data-ui-s8] [data-ui-queues] button{flex:0 0 auto;white-space:nowrap}
+[data-ui-s8] [data-ui-frame]{flex-direction:column !important}
+[data-ui-s8] [data-ui-triage]{grid-template-columns:minmax(0,1fr) !important}
+}
+@keyframes ui-s8-spin{to{transform:rotate(360deg)}}
+@keyframes ui-s8-pulse{0%,100%{opacity:.45}50%{opacity:.8}}
+</style>
+<script src="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/_ds_bundle.js"></script>

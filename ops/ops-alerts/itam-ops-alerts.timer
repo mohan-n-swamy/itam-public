@@ -1,0 +1,11 @@
+[Unit]
+Description=ITAM operations failure alert polling
+
+[Timer]
+OnCalendar=*:0/15
+OnBootSec=2min
+Persistent=true
+Unit=itam-ops-alerts.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,16 @@
+{
+  "//": "The front end compiles under different rules than the Node backend — DOM types, JSX, and a bundler's module resolution — so it gets its own tsconfig rather than loosening the server's. The root tsconfig includes only 'src', which means this directory was invisible to the typecheck gate until this file existed.",
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client", "node"],
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "vite.config.ts"]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "name": "itam-public",
+  "title": "ITAM Public \u2014 Hardware Custody & SaaS License Lifecycle Platform",
+  "description": "IT Asset Management (ITAM) & SaaS License Lifecycle Platform: 4-digit domain-prefixed state machines, append-only custody ledger, HRMS/MDM sync, and seat reclaim.",
+  "license": "MIT",
+  "url": "https://mohan-n-swamy.github.io/repos/itam-public/",
+  "repository": "https://github.com/mohan-n-swamy/itam-public",
+  "documentationUrl": "https://mohan-n-swamy.github.io/repos/itam-public/llms-full.txt",
+  "llmsTxtUrl": "https://mohan-n-swamy.github.io/repos/itam-public/llms.txt",
+  "aiManifestUrl": "https://mohan-n-swamy.github.io/repos/itam-public/ai-manifest.json",
+  "capabilities": [
+    "Append-only custody, loan-extension, fault-report, and stock-reconciliation adapters (`src/db/adapters/`).",
+    "Domain-prefixed `xxyy` integer state machines eliminating string-status drift across SQL migrations and API routes.",
+    "SaaS license assignment and automated idle/exit seat reclamation (`software-adapters.ts`, `provider-reclaim-sql.ts`).",
+    "Bulk procurement, multi-select approval workflows, QR tag reprint queues, and React 19 management console (`web/`)."
+  ],
+  "keywords": [
+    "itam",
+    "it-asset-management",
+    "saas-management",
+    "asset-tracking",
+    "append-only-log",
+    "state-machine",
+    "hrms",
+    "mdm",
+    "typescript",
+    "open-source"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "screen": "S8ExceptionQueues",
+  "verdict": "SEAM",
+  "confidence": "high",
+  "evidence": [
+    "line 963: `seed() {` returns the full sample dataset keyed by queue — syncs (hrms HR sync, Reminder engine...), overdue (Priya Nair, Imran Shaikh, Kavya Reddy, Rohit Menon, Neha Gupta, Arjun Das), retrieval (Sandeep Rao, Meera Joshi, Vikram Shetty, Farah Khan), seats (Tableau Creator 5,800 rupees a month...), wipe (ORG AIO 0031...), security: []",
+    "line 1018: `data() { return this.state.data || this.seed(); }` — the purpose-built live-data accessor; componentDidMount (line 1011) seeds state from it",
+    "lines 909-959: `QUEUES = [...]` — class field with per-queue headers/rules/empty-copy ('Failed syncs', 'Overdue loaners', ...), shadowable by a subclass field",
+    "line 961: `REASONS = ['Holder is on leave', 'Date agreed with the manager', 'Device is with the vendor'];` — class field, shadowable",
+    "line 1201: `renderVals() {` builds every T(v,...)/R(v,...) value the JSX reads (rows, lead, ranked, railOpen, drainedWorked, definitions, stateJumps) — an overridable method, so even the copy not sourced from seed() is reachable",
+    "line 90 / 84: JSX literals `{\"Rohit Menon\"}` and `{\"RM\"}` — the header avatar sits directly in render(), NOT behind any T(v,...) lookup; no method override reaches them",
+    "line 124 / 135: `<__DS.TopBar title={\"Exception queues\"} subtitle={\"ItOpsLead N, IT lead\"}` and `{\"ItOpsLead N, IT lead\"}` — a second, different sample person baked into render() JSX",
+    "line 60: `placeholder={\"Scan a tag, or type a serial, or REQ-2026-00417\"}` — sample request id baked into render() JSX",
+    "lines 287-298: drained-state literals in render() JSX: `{\"All six queues clear\"}`, `{\"Nothing needs you right now.\"}`, `{\"Every exception has been worked...\"}`",
+    "line 870: `{\"Sources. Holders and exit dates read from hrms... Every figure on this screen is sample data for design review...\"}` — footer paragraph literal in render() JSX",
+    "lines 1227-1234: `const leadCopy = { syncs: { big: '3', bigUnit: 'days since the hrms sync last ran', headline: 'The HR sync has been dead for three days...' }, ... }` — hardcoded triage copy inside renderVals(), overridable only by overriding renderVals() itself",
+    "lines 1244-1246: `const worst = { syncs: 'Reminder engine missed its run', overdue: 'Priya Nair, 14 days over', retrieval: 'Sandeep Rao, 13 days since exit', seats: 'Tableau Creator, 47 days', wipe: 'ORG AIO 0031, 9 days waiting' }[x.id];` — hardcoded person/figure strings inside renderVals() that do NOT follow seed()",
+    "lines 1330-1333: `drainedWorked: [{ k: 'Loaners recovered', v: '6' }, { k: 'Seats reclaimed', v: '4' }, ...]` — hardcoded drained figures inside renderVals()",
+    "line 1322: `triageMeta: total + ' open across six queues, all sample. Ordered by what breaks a rule first.'` — count is computed from seed(), and 'six' is baked text",
+    "No module-level array constant is interpolated into rendered text (module level holds only FIXTURE_PROPS and PREVIEW), so COPY does not apply"
+  ],
+  "sample_content": [
+    {
+      "kind": "person-name",
+      "example": "{\"Rohit Menon\"} (line 90) with avatar initial {\"RM\"} (line 84) — baked in the render() header JSX",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "person-name",
+      "example": "subtitle={\"ItOpsLead N, IT lead\"} on TopBar (line 124) and repeated at line 135 — a DIFFERENT sample person, also baked in render()",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "placeholder={\"Scan a tag, or type a serial, or REQ-2026-00417\"} (line 60) — sample request id in render() JSX",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "{\"Sample data, not live\"} header chip (line 140) and \"{\\\"Sample rows for design review.\\\"}\" (line 464) — render() JSX literals",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "drained-state copy {\"All six queues clear\"} / {\"Nothing needs you right now.\"} (lines 291-297) — render() JSX literals",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "footer {\"Sources. Holders and exit dates read from hrms...\"} paragraph (line 870) — render() JSX literal",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "person-name",
+      "example": "seed().overdue rows: 'Priya Nair'/'Imran Shaikh'/'Kavya Reddy'/'Rohit Menon'/'Neha Gupta'/'Arjun Das' with teams 'Sales, Bengaluru', 'ServiceHub, Bengaluru', 'Field operations, Mysuru'...",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "baked-date",
+      "example": "seed() dates/figures: 'Return by 7 Aug', 'Exit date 8 Aug', '18 Aug, 02:10', num '14' days, SN '5CD1428XYZ', 'ORG LP 0142'",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "money",
+      "example": "seed().seats stateSub: '5,800 rupees a month, sample' / '1,690 rupees a month, sample' / '1,300 rupees a month, sample' / '1,250 rupees a month, sample'",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "review-vocabulary",
+      "example": "REASONS = ['Holder is on leave', 'Date agreed with the manager', 'Device is with the vendor'] — snooze reason chips (class field)",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "other",
+      "example": "renderVals() hardcoded copy: leadCopy.syncs big '3' / 'The HR sync has been dead for three days', worst 'Priya Nair, 14 days over' / 'Sandeep Rao, 13 days since exit' / 'Tableau Creator, 47 days', drainedWorked '6'/'4'/'3'/'2' — reachable only by overriding renderVals() wholesale, and it desyncs from seed() data if only seed() is overridden",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "count-or-total",
+      "example": "triageMeta `total + ' open across six queues, all sample.'` and countLine `allRows.length + ' open, ' + share(...)` — totals derive from seed(), but the words 'six queues' and 'sample' are baked strings",
+      "reachable_by_subclass": true
+    }
+  ],
+  "wiring_note": "SEAM: the class defines both seed() (line 963, the per-queue row data) and data() (line 1018, the accessor render reads through), so the intended wiring path is for a subclass to override seed() and return real queue rows; row content, counts, shares, selLine and exportScope all flow from data() and update live. Two caveats a wiring subclass must know. (1) renderVals() hardcodes copy that does NOT come from seed(): leadCopy (including a baked '3' for the syncs lead card that will contradict a live sync count), the ranked 'worst' person/figure strings ('Priya Nair, 14 days over'), and drainedWorked figures — these are reachable but only by overriding renderVals() and rebuilding the whole vals object, not by overriding seed(). (2) The render() body itself bakes sample content no method can reach: the header person {\"Rohit Menon\"}/{\"RM\"}, the TopBar subtitle {\"ItOpsLead N, IT lead\"} (a different name from the header — the screen disagrees with itself), the search placeholder 'REQ-2026-00417', the 'Sample data, not live' chip, the drained-state copy, and the Sources footer paragraph. Those print on every wired render; replacing them means overriding render(), i.e. copying the generated screen body, which is what the never-edit rule forbids. Also note overriding seed() alone leaves the 'Full queues'/'Selection and bulk' review state-jumps (stateJumps, line 1461) still calling this.seed(), which is correct for a subclass but means the review tools will jump a live screen back to real data mid-review unless the subclass also disables showReviewTools."
+}

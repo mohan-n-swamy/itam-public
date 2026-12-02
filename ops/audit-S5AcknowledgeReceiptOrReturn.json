@@ -1,0 +1,84 @@
+{
+  "screen": "S5AcknowledgeReceiptOrReturn",
+  "verdict": "INLINE",
+  "confidence": "high",
+  "evidence": [
+    "class S5AcknowledgeReceiptOrReturn extends DCLogic { render() { const v = this.vals()",
+    "No seed() or data() method anywhere in the file; live values flow only through renderVals() via T(v,...)/R(v,...) lookups.",
+    "Only module-level constants are FIXTURE_PROPS = { \"mode\": \"receipt-loaner\" } and PREVIEW = {\"width\":430,\"height\":1200} — neither is interpolated into rendered text, so COPY does not apply.",
+    "<h2 ...>{\"MacBook Air M3, 13 inch\"}</h2> (line 94) — literal in JSX, not a vals key.",
+    "<__DS.Badge tone={\"neutral\"}>{\"Now 0120 Issued to person\"}</__DS.Badge> (line 107) — literal badge.",
+    "{\"Apple MacBook Air, M3, 2025 model year\"} (line 149) and {\"Apple M3, 16 GB memory, 512 GB SSD\"} (line 157) — literal spec grid rows.",
+    "{\"REQ-2026-00417, now 0260 Issued\"} (line 181) — literal request id.",
+    "{\"14 September 2026, in 22 days\"} (line 195) — literal due-back date inside the isLoaner branch.",
+    "{\"In coverage. AppleCare+ live to 22 August 2029.\"} (line 233) — literal coverage line.",
+    "{\"Dell Latitude 3440\"} (line 307), {\"7XQ4RD3\"} (line 341), {\"Asset tag NSO-BLR-04412\"} (line 345) — literal return-branch asset identity.",
+    "{\"Anitha Raghavan, IT desk, Bengaluru HQ\"} (line 357), {\"23 August 2026, 09:22 IST\"} (line 365) — literal actor/timestamp.",
+    "{\"Priya Ramesh, Inside Sales, Bengaluru HQ, via SSO OAuth\"} (line 473), {\"23 August 2026, 09:41 IST\"} (line 481), {\"Priya Ramesh, 23 August 2026, 09:41 IST\"} (line 544) — literal confirmer rows in isDone/isFlagged.",
+    "\"Separation of duties. This request was approved by Suresh Menon, your manager, and executed by Anitha Raghavan at the IT desk...\" (line 582) — literal person names in a rendered paragraph outside any conditional.",
+    "By contrast, overline/title/who/slice/serial/tag/handedOver/movementBadge/terms/doneAgainst/defs/defsNotes/defsSources are produced in renderVals() (line 606) and consumed as T(v,\" serial \") / R(v,\" terms \") — those ARE overridable."
+  ],
+  "sample_content": [
+    {
+      "kind": "person-name",
+      "example": "Priya Ramesh, Inside Sales, Bengaluru HQ, via SSO OAuth (line 473, isDone 'Confirmed by')",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "person-name",
+      "example": "Suresh Menon, your manager ... executed by Anitha Raghavan at the IT desk (line 582)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "person-name",
+      "example": "Anitha Raghavan, IT desk, Bengaluru HQ (line 357 'Handed to'; also line 552 'Goes to')",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "baked-date",
+      "example": "14 September 2026, in 22 days (line 195, loaner due-back)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "baked-date",
+      "example": "23 August 2026, 09:41 IST (lines 481 and 544) / 23 August 2026, 09:22 IST (line 365)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "baked-date",
+      "example": "In coverage. AppleCare+ live to 22 August 2029. (line 233)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "MacBook Air M3, 13 inch (line 94) / Dell Latitude 3440 (line 307) — asset headings",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "7XQ4RD3 (line 341) and Asset tag NSO-BLR-04412 (line 345) — return-branch serial/tag; the receipt branch's serial/tag DO go through T(v,\" serial \")/T(v,\" tag \")",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "REQ-2026-00417, now 0260 Issued (line 181)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "Apple MacBook Air, M3, 2025 model year / Apple M3, 16 GB memory, 512 GB SSD / 35W dual USB-C adapter, in the box (lines 149, 157, 165)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "review-vocabulary",
+      "example": "Now 0120 Issued to person (line 107), Now 0190 Pending inspection (line 320), Return movement, 23 August 2026 (line 314), Acknowledgement pending (lines 113/326) — state badges",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "who/slice via renderVals(): \"Priya Ramesh, Inside Sales, Bengaluru HQ...\" and \"As at 23 August 2026, 09:40 IST\" — these ARE reachable by overriding renderVals()",
+      "reachable_by_subclass": true
+    }
+  ],
+  "wiring_note": "No seed()/data() seam exists. The screen's only live-data channel is renderVals() (overridable, and it does carry who/slice/serial/tag/handedOver/movementBadge/terms/doneAgainst/defs*), so a subclass must override renderVals() for those keys. But a large share of the sample record is written as literals inside render()'s JSX — both asset headings, the return-branch serial 7XQ4RD3 and tag NSO-BLR-04412, the model/config/charger grid, the request id, the loaner due-back date, the coverage line, every state badge, the isDone/isFlagged actor rows (Priya Ramesh / Anitha Raghavan / 23 August 2026 09:41 IST), and the unconditional 'Suresh Menon ... Anitha Raghavan' separation-of-duties paragraph. Those literals sit in the render body itself and no method override short of re-implementing render() can replace them; FIXTURE_PROPS/PREVIEW are module constants but never reach rendered text, so the verdict is INLINE, not COPY."
+}

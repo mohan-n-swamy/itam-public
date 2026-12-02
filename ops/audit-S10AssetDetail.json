@@ -1,0 +1,77 @@
+{
+  "screen": "S10AssetDetail",
+  "verdict": "COPY",
+  "confidence": "high",
+  "evidence": [
+    "const PURCHASE_PAISE = 6120000;",
+    "const MOVEMENTS = [",
+    "<__DS.Card title={\"Service history\"} subtitle={\"Slice: every fault, repair and consumable event on this asset since intake, 6 records. As at 23 August 2026, 10:05 IST.\"}>",
+    "service: SERVICE.map(s => ({",
+    "movements: MOVEMENTS.map(m => ({",
+    "tcoLines: [",
+    "{ label: \"Purchase cost\", amount: this.money(PURCHASE_PAISE), evidence: \"PO-2023-00188, invoice INV-RDG-2023-1188. Stored as \" + PURCHASE_PAISE + \" paise.\" },"
+  ],
+  "sample_content": [
+    {
+      "kind": "count-or-total",
+      "example": "Slice: every fault, repair and consumable event on this asset since intake, 6 records. As at 23 August 2026, 10:05 IST.",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "count-or-total",
+      "example": "Slice: every custody movement on this asset since intake, 11 rows, newest first. As at 23 August 2026, 10:05 IST.",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "count-or-total",
+      "example": "Documents / 6 documents attached to this asset. Each one is tagged to the asset and to its own record.",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "money",
+      "example": "PURCHASE_PAISE = 6120000, rendered through this.money(PURCHASE_PAISE)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "money",
+      "example": "REPAIR_PAISE = 345000, COVERAGE_PAISE = 354000, ACCESSORY_PAISE = 535000",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "person-name",
+      "example": "Nikhil Raghavan, IT asset desk",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "person-name",
+      "example": "Ananya Deshpande",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "org-or-place",
+      "example": "Bengaluru. Signed in with SSO OAuth",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "org-or-place",
+      "example": "Bengaluru, Midtown hub. Cost centre CC-REP-410",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "baked-date",
+      "example": "As at 23 August 2026, 10:05 IST",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "baked-date",
+      "example": "Configuration captured 5 August 2026, 15:10 IST at the Midtown repair bench.",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "HP EliteBook 640 G9 / ORG-BLR-LT-03996 / Serial 5CG0N4XR8P",
+      "reachable_by_subclass": false
+    }
+  ],
+  "wiring_note": "No seed() or data() seam exists. A subclass can override renderVals(), but cannot replace literals embedded directly in render(), including person/place/date/count strings. Module constants such as SERVICE, MOVEMENTS, DOCUMENTS, MODEL_BARS, READINGS, and *_PAISE also feed rendered values through renderVals(), so sample constants still reach text unless the subclass overrides renderVals() wholesale."
+}

@@ -1,0 +1,43 @@
+services:
+  itam-app:
+    image: ${ITAM_IMAGE}
+    container_name: itam-app
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    env_file:
+      - .env
+      # Provisioned separately; deployments never rewrite OAuth/runtime secrets.
+      - runtime.env
+    environment:
+      ITAM_DOCUMENT_ROOT: /var/lib/itam/documents
+    volumes:
+      - document-files:/var/lib/itam/documents
+    # 127.0.0.1 on the HOST. The application is reachable on the VPS and over an SSH
+    # tunnel, and by nothing else. Public exposure means a name in the shared
+    # /opt/nginx-proxy/nginx.conf that already fronts live NorthstarOps services, and
+    # that is a decision to take deliberately rather than a side effect of deploying.
+    ports:
+      - "127.0.0.1:3110:3000"
+    networks:
+      - itam-db_default
+      # Shared nginx reaches the app over Docker networking, never a public host port.
+      - proxy-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>r.ok?process.exit(0):process.exit(1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+networks:
+  itam-db_default:
+    external: true
+  proxy-net:
+    external: true
+
+volumes:
+  document-files:
+    name: itam-document-files

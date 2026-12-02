@@ -1,0 +1,32 @@
+{
+  "screen": "S25MigrationAndDedupConsole",
+  "verdict": "INLINE",
+  "confidence": "high",
+  "evidence": [
+    "render() holds hardcoded identity literals at lines 385-389: {\"Meera Raghavan\"} and {\"IT asset ops, Bengaluru, Metro Central hub. Signed in with SSO OAuth.\"} — the exact S40 pattern, written straight into the header JSX",
+    "line 375: placeholder={\"Scan a tag, or type a serial or REQ-2026-00417\"} — a sample REQ id as a JSX prop literal",
+    "lines 1141-1143: the licence-mode intro paragraph is a bare JSX string: {\"Walking a floor finds machines. It finds no seats. Every licence pool is reconciled against the vendor's own admin console in this same one time drive...\"}",
+    "lines 1313-1317: {\"No seat total is printed\"} card body {\"Two consoles have been pulled and one has not. Adding what two consoles hold and calling it the seat estate would be the dashboard tab's mistake in a new colour...\"} — literal JSX",
+    "line 1369: {\"A row the sheet asserted is not evidence. Until one of the three above confirms it, it stays in quarantine...\"} — literal JSX",
+    "lines 409/571: Card titles are literals: title={\"Quarantine, and what came in\"} and title={\"The sheet this drive replaces\"}",
+    "No seed() or data() method exists; the only data producer is renderVals() (line 1528), which render() consumes via const v = this.vals() (line 349)",
+    "Module sample constants do exist (IMPORT = { rowsIn: 1808, ... } line 101, SHEET_ROWS line 103, WORK line 126, SCANS line 175, SKUS line 254, LICENCES line 284, DEFINITIONS line 325), but every one of them reaches JSX only through renderVals() returns (sheetRows: SHEET_ROWS.map(...), quarantine: { count: '1,593', ... }, topSub: 'One time Phase 1 drive, as at 23 August 2026', definitions: DEFINITIONS), i.e. behind an overridable method — so COPY does not apply",
+    "renderVals() inline sample figures are also method-reachable: count: '1,593' (line 1597), value: '88.1 percent (1,593 of 1,808)' (line 1608), headline: '10.2 percent (184 of 1,808)' (line 1617), definitionSources names people and dates ('Meera Raghavan', 'Deepak Shetty', '23 August 2026, 09:40 IST')"
+  ],
+  "sample_content": [
+    { "kind": "person", "example": "Meera Raghavan (header, line 385)", "reachable_by_subclass": false },
+    { "kind": "place/role line", "example": "IT asset ops, Bengaluru, Metro Central hub. Signed in with SSO OAuth. (line 389)", "reachable_by_subclass": false },
+    { "kind": "sample reference id", "example": "Scan a tag, or type a serial or REQ-2026-00417 (placeholder, line 375)", "reachable_by_subclass": false },
+    { "kind": "prose paragraph", "example": "Walking a floor finds machines. It finds no seats. ... (licence intro, line 1142)", "reachable_by_subclass": false },
+    { "kind": "prose paragraph", "example": "Two consoles have been pulled and one has not. ... (No seat total card, line 1317)", "reachable_by_subclass": false },
+    { "kind": "prose paragraph", "example": "A row the sheet asserted is not evidence. Until one of the three above confirms it... (line 1369)", "reachable_by_subclass": false },
+    { "kind": "card titles", "example": "Quarantine, and what came in / The sheet this drive replaces (lines 409, 571)", "reachable_by_subclass": false },
+    { "kind": "counts/figures", "example": "quarantine.count '1,593', '10.2 percent (184 of 1,808)', IMPORT rowsIn 1808 (renderVals)", "reachable_by_subclass": true },
+    { "kind": "date", "example": "topSub 'One time Phase 1 drive, as at 23 August 2026' (renderVals)", "reachable_by_subclass": true },
+    { "kind": "people + roles", "example": "owner: 'Meera Raghavan'/'Kavya Iyer'/'Suresh Pillai'/'Anil Kapoor'/'Deepak Shetty' in SHEET_ROWS/WORK/LICENCES (module consts)", "reachable_by_subclass": true },
+    { "kind": "asset/serial records", "example": "SCANS['R9M8P2K1'].enrichment ('Lenovo ThinkPad L14 Gen 4', 'Ananya Rao, lab operations, Metro Central hub'), SKUS, LICENCES ('214 licensed accounts')", "reachable_by_subclass": true },
+    { "kind": "log entries", "example": "['Sheet imported. 1,808 rows staged...', '15 Aug 09:00 IST', 'Anil Kapoor', ...] in SCANS[].log and the mode-switch logs built in renderVals", "reachable_by_subclass": true }
+  ],
+  "wiring_note": "No seed()/data() seam. Roughly 95% of the sample content (IMPORT, SHEET_ROWS, WORK, SCANS, SKUS, LICENCES, DEFINITIONS, all counts, dates, owners and logs) is produced inside renderVals(), which a subclass can override to inject live data — that part is METHOD-clean. But render() itself hardcodes the signed-in person 'Meera Raghavan' and their role/site line in the header JSX, the sample search placeholder 'REQ-2026-00417', both Card titles, and four long prose paragraphs (licence intro, no-seat-total card, quarantine footnote, 'Codes on this screen' body). No method override reaches those; replacing them means overriding render(), i.e. copying the screen body. Hence INLINE, per the S40 calibration.",
+  "file_lines": 1751
+}

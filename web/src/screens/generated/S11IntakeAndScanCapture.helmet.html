@@ -1,0 +1,77 @@
+<link href="/vendor/montserrat/montserrat.css" rel="stylesheet">
+<link href="/vendor/phosphor/regular.css" rel="stylesheet">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/colors.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/typography.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/radius.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/motion.css">
+<style>
+/* Scoped to this content candidate. No body, html or :root reset: the shell owns the page.
+   Theme is inherited from the nearest [data-theme] ancestor. */
+[data-ui-s44]{
+--c-orange:#F7941D;--c-green:#17A578;--c-grey:#616262;--c-dark:#333333;--c-red:#D32F2F;
+--s-page:#F5F4F2;--s-card:#FFFFFF;--s-sunk:#FAF9F7;
+--s-line:#E5E3DF;--s-line-2:#D2CFC9;--s-hover:#F6F5F2;
+--t-1:#333333;--t-2:#616262;--t-3:#8B8C8C;
+--tint-grey:color-mix(in oklab,var(--c-grey) 9%,var(--s-card));
+--c-focus:#333333;
+--ft-0:9.9px;--ft-1:12.6px;--ft-2:16px;--ft-3:20.4px;--ft-4:25.9px;--ft-6:41.9px;--ft-10:109.7px;--ft-11:177.5px;
+--sp-0:2.4px;--sp-1:3.8px;--sp-2:6.1px;--sp-3:9.9px;--sp-4:16px;--sp-5:25.9px;--sp-6:41.9px;--sp-7:67.8px;
+--lh-tight:1;--lh-body:1.272;--lh-loose:1.618;
+--r-1:2.4px;--r-2:3.8px;--hair:1px;
+--ctl:44px;
+--dur-ctl:140ms;
+font-family:Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--t-2);
+container-type:inline-size;
+}
+[data-theme="dark"] [data-ui-s44],[data-ui-s44][data-theme="dark"]{
+--s-page:#141414;--s-card:#1F1F1F;--s-sunk:#1A1A1A;
+--s-line:#303030;--s-line-2:#454545;--s-hover:#262626;
+--t-1:#F0EEEB;--t-2:#A9AAAA;--t-3:#7C7D7D;--c-red:#FF6B6B;
+--tint-grey:color-mix(in oklab,#FFFFFF 8%,var(--s-card));
+--c-focus:#F0EEEB;
+}
+[data-ui-s44] *,[data-ui-s44] *::before,[data-ui-s44] *::after{box-sizing:border-box}
+[data-ui-s44] button,[data-ui-s44] input,[data-ui-s44] select,[data-ui-s44] textarea{font-family:inherit;font-size:var(--ft-2);margin:0;color:var(--t-1)}
+[data-ui-s44] button{padding:0;border:0;background:none}
+[data-ui-s44] h1,[data-ui-s44] h2,[data-ui-s44] h3,[data-ui-s44] p,[data-ui-s44] dl,[data-ui-s44] dt,[data-ui-s44] dd,[data-ui-s44] ol,[data-ui-s44] ul{margin:0;padding:0}
+[data-ui-s44] ol,[data-ui-s44] ul{list-style:none}
+[data-ui-s44] *:focus-visible{outline:var(--sp-0) solid var(--c-focus);outline-offset:var(--sp-0);border-radius:var(--r-1)}
+[data-ui-s44] button[disabled]{cursor:not-allowed;opacity:.5}
+[data-ui-s44] [data-ui-wrap]{overflow-wrap:anywhere;word-break:break-word;text-wrap:pretty}
+[data-ui-s44] [data-ui-btn]{transition:background var(--dur-ctl) cubic-bezier(.2,0,.2,1)}
+[data-ui-s44] [data-ui-ctl]{width:100%;min-height:var(--ctl);padding:var(--sp-2) var(--sp-3);border:var(--hair) solid var(--s-line-2);border-radius:var(--r-2);background:var(--s-card);line-height:var(--lh-body);outline:none}
+[data-ui-s44] [data-ui-ctl]:focus-visible{border-color:var(--t-1)}
+[data-ui-s44] [data-ui-ctl][disabled],[data-ui-s44] [data-ui-ctl][readonly]{background:var(--s-sunk);color:var(--t-2)}
+[data-ui-s44] textarea[data-ui-ctl]{min-height:calc(var(--ctl) * 2);resize:vertical}
+[data-ui-s44] [data-ui-check]{width:var(--ft-3);height:var(--ft-3);margin:0;accent-color:var(--c-dark);flex:0 0 auto}
+[data-ui-s44] [data-ui-grid]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4) var(--sp-5)}
+[data-ui-s44] [data-ui-span]{grid-column:1 / -1}
+[data-ui-s44] [data-ui-facts]{display:grid;grid-template-columns:var(--ft-11) minmax(0,1fr);column-gap:var(--sp-4)}
+[data-ui-s44] [data-ui-facts] > dt,[data-ui-s44] [data-ui-facts] > dd{padding:var(--sp-2) 0;border-top:var(--hair) solid var(--s-line)}
+[data-ui-s44] [data-ui-facts] > dt:first-of-type,[data-ui-s44] [data-ui-facts] > dd:first-of-type{border-top:0}
+/* Table on wide, labelled rows on narrow. One label set drives both. */
+[data-ui-s44] [data-ui-table]{width:100%;border-collapse:collapse}
+[data-ui-s44] [data-ui-table] th,[data-ui-s44] [data-ui-table] td{text-align:left;vertical-align:top;padding:var(--sp-2) var(--sp-3) var(--sp-2) 0;border-top:var(--hair) solid var(--s-line)}
+[data-ui-s44] [data-ui-table] th{font-size:var(--ft-0);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t-3);border-top:0;padding-top:0}
+[data-ui-s44] [data-ui-table] td[data-ui-label]::before{display:none}
+[data-ui-s44] [data-ui-head]{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-4)}
+@container (max-width:720px){
+[data-ui-s44] [data-ui-grid]{grid-template-columns:minmax(0,1fr)}
+[data-ui-s44] [data-ui-facts]{grid-template-columns:minmax(0,1fr)}
+[data-ui-s44] [data-ui-facts] > dt{padding-bottom:0}
+[data-ui-s44] [data-ui-facts] > dd{border-top:0;padding-top:var(--sp-1)}
+[data-ui-s44] [data-ui-head]{flex-direction:column;align-items:stretch}
+[data-ui-s44] [data-ui-table] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[data-ui-s44] [data-ui-table],[data-ui-s44] [data-ui-table] tbody,[data-ui-s44] [data-ui-table] tr,[data-ui-s44] [data-ui-table] td{display:block;width:100%}
+[data-ui-s44] [data-ui-table] tr{padding:var(--sp-3) 0;border-top:var(--hair) solid var(--s-line)}
+[data-ui-s44] [data-ui-table] td{border-top:0;padding:var(--sp-1) 0}
+[data-ui-s44] [data-ui-table] td[data-ui-label]::before{content:attr(data-ui-label);display:block;font-size:var(--ft-0);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t-3);line-height:var(--lh-loose)}
+}
+@keyframes ui-s44-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+[data-ui-s44] *,[data-ui-s44] *::before,[data-ui-s44] *::after{animation-duration:0s !important;animation-iteration-count:1 !important;transition-duration:0s !important}
+}
+</style>
+<script src="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/_ds_bundle.js"></script>

@@ -1,0 +1,11 @@
+[Unit]
+Description=Monitor ITAM hrms freshness independently
+
+[Timer]
+OnCalendar=*:0/15
+OnBootSec=2min
+Persistent=true
+Unit=itam-hrms-monitor.service
+
+[Install]
+WantedBy=timers.target

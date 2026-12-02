@@ -1,0 +1,36 @@
+{
+ "screen": "S32Corrections",
+ "verdict": "INLINE",
+ "confidence": "high",
+ "claim_tested": "the screen is INLINE — some sample content cannot be replaced by a subclass overriding methods, so it needs a design revision before it can be wired to live services",
+ "claim_result": "CONFIRMED",
+ "evidence": [
+  "No seed() or data() method exists (rules out SEAM). Full method list on the class: render, constructor, el, ns, redBadge, degradedLabel, activeLabel, groups, governance, chipStyle, renderVals",
+  "FIXTURE_PROPS = {asAt, windowLabel} at lines 16-19 (prop defaults for the pixel gate only) — no module-level sample constant is interpolated into render(); PAIRS/DIFF/KINDS are module constants but they feed renderVals(), which IS overridable, so COPY does not apply to them",
+  "Much sample content IS method-produced and overridable: renderVals() (line 1314) supplies pairs, kindChips, pairsShowing, emptyLine, targetRecord/targetFrom/targetKnown, archivedExample, diffShare, diffRows, bulkBlockWord/bulkBlockLine, navMain/navGovernance via this.vals(); groups() (1257) and governance() (1296) supply the rails",
+  "line 273 {\"Priya Raghavan\"} and line 277 {\"IT governance, Bengaluru, signed in with SSO OAuth\"} — JSX literals in the signed-in-user block, no T(v,...) lookup, no DcProps spread. Unreachable",
+  "lines 343/346 danger Alert title \"A sync run wrote a wrong storage size across 148 asset records\" and body \"Run 2026-08-22-19 of mdm-agent-collector ... never as 148 quiet edits.\" — pure literals on __DS.Alert with no spread; only goBulk (renderVals) is overridable. Unreachable",
+  "line 809 h2 {\"Bulk correction, run 2026-08-22-19\"} and line 813 subtitle \"Handed over from the integrations screen on 22 August 2026. Scope: the 148 asset records that run touched. As at ...\" — literals in the card head (the asAt hole at 814 is bound, the rest is not). Unreachable",
+  "line 845 <__DS.Meter value={R(v,\" 141 \")} max={R(v,\" 148 \")}> — dc-runtime R() trims the key to '141'/'148', matches NUMBER_RE (dc-runtime.ts:111) and returns Number literals; renderVals() defines no such keys, so no vals override can change them. Unreachable",
+  "lines 855/864/873/882 stat figures {\"148\"} {\"141\"} {\"7\"} {\"0\"} — JSX literals, while diffShare/diffRows in the same card ARE fed by renderVals(). Unreachable",
+  "line 961 caption \"Showing 4 of the 141 rows the dry run would supersede ... dry run of 22 August 2026, 19:40 IST ...\" — literal; the parallel prose at renderVals line 1367 (\"Showing \" + pairs.length + \" of \" + PAIRS.length) shows the seam exists but this paragraph does not use it. Unreachable",
+  "line 742 footer \"Recorded as Priya Raghavan, IT governance, signed in with SSO OAuth. ...\" and line 973 \"Raised by Arun Sethi, IT ops, on 22 August 2026. ...\" — JSX literals. Unreachable",
+  "partial counter-evidence, does not rescue the screen: line 247 search Input places {...DcProps(R(v,\" searchProps \"))} AFTER its literal placeholder/aria-label, so a renderVals() override adding placeholder to searchProps WOULD shadow the 'Scan a tag, or type a serial, or REQ-2026-00417' sample — one item; everything above remains baked",
+  "renderVals()-derived prose confirmed data-bound as claimed: pairsShowing at 1367, emptyLine at 1369, diffShare at 1401, diffRows mapped from DIFF at 1402 — a subclass overriding renderVals() reaches all PAIRS/DIFF/KINDS content"
+ ],
+ "sample_content": [
+  {"kind": "person-name", "example": "line 273 {\"Priya Raghavan\"}, line 277 {\"IT governance, Bengaluru, signed in with SSO OAuth\"} (signed-in user block)", "reachable_by_subclass": false},
+  {"kind": "search-placeholder", "example": "line 247 placeholder=\"Scan a tag, or type a serial, or REQ-2026-00417\" — shadowable only because DcProps(searchProps) spreads after it", "reachable_by_subclass": true},
+  {"kind": "danger-callout", "example": "lines 343/346 red Alert 'A sync run wrote a wrong storage size across 148 asset records' + 'Run 2026-08-22-19 ...' (goBulk pill is overridable, the text is not)", "reachable_by_subclass": false},
+  {"kind": "record-header", "example": "line 809 h2 'Bulk correction, run 2026-08-22-19' + line 813 subtitle 'Handed over from the integrations screen on 22 August 2026. Scope: the 148 asset records...'", "reachable_by_subclass": false},
+  {"kind": "meter", "example": "line 845 Meter value={R(v,' 141 ')} max={R(v,' 148 ')} — numeric literals via NUMBER_RE, not vals keys", "reachable_by_subclass": false},
+  {"kind": "stat-figure", "example": "lines 855/864/873/882 {\"148\"} {\"141\"} {\"7\"} {\"0\"} (in scope / superseded / already correct / deleted)", "reachable_by_subclass": false},
+  {"kind": "baked-caption", "example": "line 961 'Showing 4 of the 141 rows the dry run would supersede ... dry run of 22 August 2026, 19:40 IST'", "reachable_by_subclass": false},
+  {"kind": "actor-line", "example": "line 742 'Recorded as Priya Raghavan ...' and line 973 'Raised by Arun Sethi, IT ops, on 22 August 2026...'", "reachable_by_subclass": false},
+  {"kind": "correction-rows", "example": "PAIRS-derived pair cards, kind chips and counts — all via renderVals() pairs/kindChips (1314-1370)", "reachable_by_subclass": true},
+  {"kind": "diff-rows", "example": "DIFF-derived dry-run table and share — via renderVals() diffRows/diffShare (1401-1405)", "reachable_by_subclass": true},
+  {"kind": "form-context", "example": "targetRecord/targetFrom/targetKnown/archivedExample — via renderVals() (1372-1399)", "reachable_by_subclass": true},
+  {"kind": "nav", "example": "navMain/navGovernance groups — via groups() (1257) and governance() (1296)", "reachable_by_subclass": true}
+ ],
+ "wiring_note": "Confirmed INLINE. There is no seed()/data() seam. A subclass overriding renderVals() can wire most of the screen — the correction pairs, kind chips, dry-run diff rows and share, the record-a-correction context, the archived example and the bulk block/word — because all of it flows through this.vals(). What no override reaches except by rewriting render() itself: the signed-in user block (273/277), the red sync-run alert (343-346), the bulk card title and subtitle (809/813), the Meter 141/148 (845 — numeric literals resolved by R(), never vals lookups), the four stat figures (855-882), the dry-run caption (961), the actor footers (742, 973). One item is technically shadowable: the search placeholder at 247, because DcProps(searchProps) spreads after the literal; that does not change the verdict. The wired screen would still print a fake signed-in user, a fake bulk-correction headline with fake counts and a fake second-reviewer story, so the design needs revision (bind these as vals keys in renderVals(), as pairs/diffRows already are) before live wiring."
+}

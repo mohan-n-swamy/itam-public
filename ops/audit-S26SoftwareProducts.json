@@ -1,0 +1,54 @@
+{
+ "screen": "S26SoftwareProducts",
+ "verdict": "INLINE",
+ "confidence": "high",
+ "evidence": "Class S26SoftwareProducts extends DCLogic defines render() (line 23), onExport (line 836) and renderVals() (line 838) only — no seed() and no data(). renderVals() is a plain overridable method (the base DCLogic declares it in dc-runtime.ts:190 as the view-model seam, and vals() at dc-runtime.ts:195 merges it over props), so all content that flows through R(v,...)/T(v,...) is METHOD-reachable: the product register table (Arr(R(v,\" products \")), line 295), probe cards (line 401), onboarding gates (line 459), duplicate-check table (line 508), fixed-lanes list (line 590), first-period definitions (line 632), seat chart rows (line 775), plus railGroups/govGroups, seatSeries, definitions, defNotes, defSources and the asAt/shownCount/totalCount values. But render()'s JSX hard-wires sample content as literals no override below render() can reach: line 70 {\"MR\"}, line 74 {\"Meera Rao\"} and line 77 {\"Signed in with SSO OAuth\"} in the header avatar; line 62 search placeholder \"Scan a tag, or search a serial or REQ-2026-00417\"; line 226 Alert title \"Adobe Creative Cloud is assigned beyond its contracted seats: 44 assigned against 40 contracted\" with body at line 228 carrying \"₹4,230 per seat per month, ₹16,920 a month unbudgeted\"; line 245 Alert title \"A live employee lost a Microsoft 365 seat to the inactivity reclaim: 1 seat, 9 days unrestored\" with body at line 247 \"Kavya Menon, lab operations, Hyderabad, Westpark lab\" and \"The tenant reclaimed her E3 seat on 14 August 2026 after 61 days\"; line 451 heading \"Notion Business is at approved, and the approved to active step is the one open action\" with line 454 prose \"Proposed 28 July 2026 by Ritu Verma\" / \"Approved 18 August 2026 by Deepak Menon\"; line 537 dupes foot \"Outcome recorded 18 August 2026 by Deepak Menon\" and \"₹4,20,000 committed, not spent\"; the retirement panel literals {\"Slack Pro cannot be retired\"} (line 722), \"23 live seats remain, so the gate holds\" (line 729), {\"Zoom Pro is deprecated, and can be retired\"} (line 748) and \"Deprecated 12 May 2026 by Deepak Menon ... contract running to 30 November 2026\" (line 755); ChartFrame source at line 773 with the literal \"Read 23 August 2026, 09:40 IST\" (title and subtitle are literals too, only series={R(v,\" seatSeries \")} is bound); notice-period input value={\"30\"} (line 662) and \"Order form, uploaded 18 August 2026\" (line 675). No module-level sample constant reaches rendered text: the only one, FIXTURE_PROPS (line 16), appears nowhere else in the file — renderVals() re-defaults asAt locally at line 839 as this.props.asAt ?? \"23 August 2026, 09:40 IST\" — so COPY does not apply. The blocking literals sit in render() itself, making it INLINE.",
+ "sample_content": [
+  {
+   "kind": "person-name",
+   "example": "{\"Meera Rao\"} with initials {\"MR\"} and {\"Signed in with SSO OAuth\"} in the header avatar (render, lines 70-77)",
+   "reachable_by_subclass": false
+  },
+  {
+   "kind": "sample-alert",
+   "example": "Danger Alert title \"Adobe Creative Cloud is assigned beyond its contracted seats: 44 assigned against 40 contracted\" (line 226) with body \"4 seats over, since 11 August 2026 ... ₹4,230 per seat per month, ₹16,920 a month unbudgeted\" (line 228)",
+   "reachable_by_subclass": false
+  },
+  {
+   "kind": "person-name",
+   "example": "Danger Alert \"A live employee lost a Microsoft 365 seat to the inactivity reclaim: 1 seat, 9 days unrestored\" (line 245) with body naming \"Kavya Menon, lab operations, Hyderabad, Westpark lab ... reclaimed her E3 seat on 14 August 2026 after 61 days\" (line 247)",
+   "reachable_by_subclass": false
+  },
+  {
+   "kind": "sample-prose",
+   "example": "Heading \"Notion Business is at approved, and the approved to active step is the one open action\" (line 451) with \"Proposed 28 July 2026 by Ritu Verma ... Approved 18 August 2026 by Deepak Menon\" (line 454)",
+   "reachable_by_subclass": false
+  },
+  {
+   "kind": "money-figure",
+   "example": "Dupes foot \"Outcome recorded 18 August 2026 by Deepak Menon ... ₹4,20,000 committed, not spent\" (line 537)",
+   "reachable_by_subclass": false
+  },
+  {
+   "kind": "sample-prose",
+   "example": "Retirement panel literals {\"Slack Pro cannot be retired\"} (line 722), \"23 live seats remain, so the gate holds\" (line 729), {\"Zoom Pro is deprecated, and can be retired\"} (line 748), \"Deprecated 12 May 2026 by Deepak Menon ... running to 30 November 2026\" (line 755)",
+   "reachable_by_subclass": false
+  },
+  {
+   "kind": "timestamp",
+   "example": "ChartFrame source literal \"Read 23 August 2026, 09:40 IST. Every bar carries its counts...\" (line 773); title and subtitle on the same element are literals too",
+   "reachable_by_subclass": false
+  },
+  {
+   "kind": "sample-value",
+   "example": "Notice-period input value={\"30\"} (line 662) and signed-document line \"Order form, uploaded 18 August 2026\" (line 675)",
+   "reachable_by_subclass": false
+  },
+  {
+   "kind": "sample-reference",
+   "example": "Search placeholder \"Scan a tag, or search a serial or REQ-2026-00417\" (line 62)",
+   "reachable_by_subclass": false
+  }
+ ],
+ "wiring_note": "A live subclass can override renderVals() (a plain overridable method, not a seed()/data() seam) to swap the product register, probe cards, gates, duplicate check, fixed lanes, first-period rows, seat chart rows and definitions, and can set asAt/density/showProbeEvidence through props. It cannot reach the sample prose burned into render(): the signed-in user \"Meera Rao\", both danger Alerts (Adobe seat overage with its rupee figures, Kavya Menon's reclaimed seat), the Notion onboarding heading and its approval history, the dupes foot outcome, the Slack/Zoom retirement panel, the ChartFrame source string, the notice-period value \"30\" and the uploaded order-form line. Replacing any of those requires overriding render() itself, which means reimplementing the whole screen body and abandoning the generated class."
+}

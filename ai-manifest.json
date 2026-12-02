@@ -1,0 +1,82 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "itam-public",
+  "headline": "ITAM Public \u2014 Hardware Custody & SaaS License Lifecycle Platform",
+  "description": "IT Asset Management (ITAM) & SaaS License Lifecycle Platform: 4-digit domain-prefixed state machines, append-only custody ledger, HRMS/MDM sync, and seat reclaim.",
+  "abstract": "IT Asset Management (ITAM) & SaaS License Lifecycle Platform: 4-digit domain-prefixed state machines, append-only custody ledger, HRMS/MDM sync, and seat reclaim.",
+  "problemSolved": "Tracking laptops, mobile devices, peripherals, and SaaS seats in spreadsheets or mutable CRUD tables breaks down during SOC 2 audits and employee offboarding: past custody gets overwritten, departing employees keep paid SaaS licenses, and finance numbers never match IT's asset register. `itam-public` treats every procurement, reservation, loan, transfer, and SaaS seat reclaim as an auditable ledger event.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/itam-public",
+  "url": "https://mohan-n-swamy.github.io/repos/itam-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/itam-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/itam-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/itam-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/itam-public/main/AI-README.md",
+  "keywords": [
+    "itam",
+    "it-asset-management",
+    "saas-management",
+    "asset-tracking",
+    "append-only-log",
+    "state-machine",
+    "hrms",
+    "mdm",
+    "typescript",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source itam self hosted MIT",
+    "ITAM Public github configurable .env",
+    "how to self host itam with docker python typescript",
+    "open source itam reference architecture",
+    "open source it asset management reference architecture",
+    "open source saas management reference architecture",
+    "open source asset tracking reference architecture",
+    "open source append only log reference architecture",
+    "open source state machine reference architecture"
+  ],
+  "capabilities": [
+    "Append-only custody, loan-extension, fault-report, and stock-reconciliation adapters (`src/db/adapters/`).",
+    "Domain-prefixed `xxyy` integer state machines eliminating string-status drift across SQL migrations and API routes.",
+    "SaaS license assignment and automated idle/exit seat reclamation (`software-adapters.ts`, `provider-reclaim-sql.ts`).",
+    "Bulk procurement, multi-select approval workflows, QR tag reprint queues, and React 19 management console (`web/`)."
+  ],
+  "configurableInputs": [
+    {
+      "name": "PORT",
+      "default": "4200"
+    },
+    {
+      "name": "DATABASE_URL",
+      "default": "postgresql://postgres:postgres@localhost:5432/itam"
+    },
+    {
+      "name": "HRMS_WEBHOOK_SECRET",
+      "default": "replace_with_hrms_webhook_secret"
+    },
+    {
+      "name": "MDM_PROVIDER",
+      "default": "mock"
+    },
+    {
+      "name": "IDLE_SAAS_RECLAIM_DAYS",
+      "default": "30"
+    },
+    {
+      "name": "SESSION_SECRET",
+      "default": "replace_with_32_byte_random_secret"
+    }
+  ],
+  "quickstart": [
+    "node bin/itam-demo.mjs                  # run zero-DB xxyy state & append-only custody ledger demo",
+    "npm install && npx vitest run src/http/__tests__/money-routes.test.ts src/http/__tests__/intake-routes.test.ts",
+    "npm run migrate && npm run dev:web      # apply PostgreSQL migrations and start UI"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}

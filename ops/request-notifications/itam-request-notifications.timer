@@ -1,0 +1,10 @@
+[Unit]
+Description=ITAM request notification queue polling
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=1min
+Unit=itam-request-notifications.service
+
+[Install]
+WantedBy=timers.target

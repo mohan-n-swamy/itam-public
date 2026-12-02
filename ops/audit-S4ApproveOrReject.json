@@ -1,0 +1,82 @@
+{
+  "screen": "S4ApproveOrReject",
+  "verdict": "INLINE",
+  "confidence": "high",
+  "evidence": [
+    "render() { const v = this.vals() ... {\"Waiting 3 days\"} ... {\"1 of 5 triggers\"} — sample literals sit in the JSX body, not behind any T(v,...) lookup",
+    "line 100: <span ...>{\"Waiting 3 days\"}</span> (inside the `R(v,\" reminded \")` branch — a baked duration in the render tree)",
+    "line 314: <span ...>{\"1 of 5 triggers\"}</span> (in the \"Why now\" card header — a baked count in the render tree)",
+    "line 49: {\"Sample record\"} header badge, also a JSX literal",
+    "No seed() or data() method exists; the live-data path is renderVals() (called via this.vals()) plus the instance fields WHO, SKU, CURRENT, LOANER, REASONS",
+    "WHO = { name: 'Sneha Kulkarni', first: 'Sneha', role: 'Data Analyst, Diagnostics', team: 'Bengaluru ServiceHub', location: 'Metro Central, Bengaluru' }; — instance class field, shadowable by a subclass field",
+    "CURRENT = { ... identity: 'SN OHL4471QX \\u00b7 Bought 2019 \\u00b7 8 GB RAM ...' } and LOANER = { ... 'SN OHL8820HP \\u00b7 Bought 2024 ...' } — fields, shadowable",
+    "cost: { figure: '58,400 rupees', ... } and budget: { figure: '4th purchase this quarter against a line of 3', ... } — literals inside renderVals(), an overridable method",
+    "elsewhere: { title: 'Decided in Slack, 09:12 today', body: 'Ravi Teja approved this on the Slack card...' } — inside renderVals()",
+    "settledFacts: [ ... { k: 'Logged against', v: 'Ravi Teja, today 09:12', sample: true }, { k: 'Cost on the request', v: '58,400 rupees', sample: true } ... ] — inside renderVals()",
+    "consequence: ... 'FinanceLead approves the spend.' / consequenceNote: ... 'the Bengaluru pool ... FinanceLead decides the money' — inside renderVals()",
+    "No module-level array constant is interpolated into rendered text, so COPY does not apply"
+  ],
+  "sample_content": [
+    {
+      "kind": "baked-date",
+      "example": "{\"Waiting 3 days\"} — JSX literal in the reminded card (render body), duplicating the dmBlocks '3 days' value",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "count-or-total",
+      "example": "{\"1 of 5 triggers\"} — JSX literal in the Why-now card header (render body)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "other",
+      "example": "{\"Sample record\"} — JSX literal badge in the header (render body)",
+      "reachable_by_subclass": false
+    },
+    {
+      "kind": "person-name",
+      "example": "WHO.name 'Sneha Kulkarni' / WHO.first 'Sneha' / role 'Data Analyst, Diagnostics'",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "org-or-place",
+      "example": "WHO.team 'Bengaluru ServiceHub', WHO.location 'Metro Central, Bengaluru'; pool.title 'A healthy loaner is free in Bengaluru.'",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "money",
+      "example": "cost.figure '58,400 rupees' (also in dmBlocks 'Cost if bought' and settledFacts 'Cost on the request')",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "count-or-total",
+      "example": "budget.figure '4th purchase this quarter against a line of 3'",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "baked-date",
+      "example": "CURRENT.identity 'SN OHL4471QX · Bought 2019 · ...' and LOANER.identity 'SN OHL8820HP · Bought 2024 · ...'",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "baked-date",
+      "example": "settledFacts 'Ravi Teja, today 09:12' / 'Today 09:12'; elsewhere.title 'Decided in Slack, 09:12 today'",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "person-name",
+      "example": "'FinanceLead approves the spend.' / 'FinanceLead decides the money' (consequence, consequenceNote); 'Ravi Teja approved this on the Slack card'",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "review-vocabulary",
+      "example": "REASONS ['The trigger does not hold', 'A pool device covers this', 'Wait for the next quarter']",
+      "reachable_by_subclass": true
+    },
+    {
+      "kind": "other",
+      "example": "why { code: '10', alias: 'EOL', test: 'Windows 10, Intel Mac, or 5 years old.' } and SKU 'Windows laptop, i5 · 16 GB RAM · 512 GB SSD'",
+      "reachable_by_subclass": true
+    }
+  ],
+  "wiring_note": "No seed()/data() seam. Almost everything routes through renderVals() (reached via this.vals()), so a subclass overriding renderVals() and redeclaring the WHO/SKU/CURRENT/LOANER/REASONS class fields (subclass fields are assigned after the parent's, so they shadow cleanly) can wire real names, places, serials, money and reasons. What it cannot fix: the JSX literals {\"Waiting 3 days\"}, {\"1 of 5 triggers\"} and {\"Sample record\"} are children of elements built directly in render(); no method override reaches them — only overriding render() itself, i.e. copying the generated screen body, which is exactly what the never-edit rule forbids. So the wired screen would still print a fake waiting duration and a fake trigger count."
+}

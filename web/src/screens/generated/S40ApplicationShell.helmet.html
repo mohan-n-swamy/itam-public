@@ -1,0 +1,118 @@
+<link href="/vendor/montserrat/montserrat.css" rel="stylesheet">
+<link href="/vendor/phosphor/regular.css" rel="stylesheet">
+<link href="/vendor/phosphor/fill.css" rel="stylesheet">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/colors.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/typography.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/radius.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/elevation.css">
+<link rel="stylesheet" href="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/tokens/motion.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#F5F4F2;font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input{font-family:inherit}
+/* UA padding on buttons (1px 6px) and inputs (1px 2px) is off ladder; reset it here.
+   Every control then declares its own padding from the --sp-* tokens or 0. */
+button{margin:0;padding:0;border:0;background:none;color:inherit}
+input{padding:0;border:0;background:none;color:inherit}
+ul{margin:0;padding:0;list-style:none}
+img{max-width:100%}
+a{color:#333333}
+a:hover{color:#F7941D}
+:root,[data-theme]{
+--c-orange:#F7941D;--c-green:#17A578;--c-grey:#616262;--c-dark:#333333;--c-red:#D32F2F;
+--s-page:#F5F4F2;--s-card:#FFFFFF;--s-sunk:#FAF9F7;--s-rail:#F1EFEC;--s-gov:#EBE8E4;
+--s-line:#E5E3DF;--s-line-2:#D2CFC9;--s-hover:#F6F5F2;
+--t-1:#333333;--t-2:#616262;--t-3:#8B8C8C;
+--tint-red:color-mix(in oklab,var(--c-red) 9%,var(--s-card));
+--tint-green:color-mix(in oklab,var(--c-green) 11%,var(--s-card));
+--tint-grey:color-mix(in oklab,var(--c-grey) 9%,var(--s-card));
+--tint-orange:color-mix(in oklab,var(--c-orange) 14%,var(--s-card));
+--on-orange:#333333;--c-focus:#333333;
+/* Golden ratio ladder, rule 8: 16px * phi^(n/2). Every rendered size below is one of
+   these. Hairline exceptions: 1px borders, 1.5px active tick. Nothing else is off ladder. */
+--ft-0:9.9px;--ft-1:12.6px;--ft-2:16px;--ft-3:20.4px;--ft-4:25.9px;--ft-5:33px;--ft-6:41.9px;
+--ft-7:53.3px;--ft-8:67.8px;--ft-9:86.2px;--ft-10:109.7px;--ft-11:139.5px;--ft-12:177.5px;--ft-13:225.7px;--ft-14:287.1px;
+--sp-0:2.4px;--sp-1:3.8px;--sp-2:6.1px;--sp-3:9.9px;--sp-4:16px;--sp-5:25.9px;--sp-6:41.9px;--sp-7:67.8px;
+--lh-tight:1;--lh-body:1.272;--lh-loose:1.618;
+--r-1:2.4px;--r-2:3.8px;
+--hair:1px;--tick:1.5px;
+/* Structural widths, all on the ladder. Collapsed rail holds a 41.9px control plus 16px
+   padding each side, so 67.8px is the first rung that fits. */
+--rail-w:var(--ft-14);--rail-w-min:var(--ft-8);--row-h:var(--ft-6);--ctl-h:var(--ft-6);
+}
+[data-theme="dark"]{
+--s-page:#141414;--s-card:#1F1F1F;--s-sunk:#1A1A1A;--s-rail:#181818;--s-gov:#121212;
+--s-line:#303030;--s-line-2:#454545;--s-hover:#262626;
+--t-1:#F0EEEB;--t-2:#A9AAAA;--t-3:#7C7D7D;
+--c-red:#FF6B6B;
+--tint-red:color-mix(in oklab,var(--c-red) 15%,var(--s-card));
+--tint-green:color-mix(in oklab,var(--c-green) 20%,var(--s-card));
+--tint-grey:color-mix(in oklab,#FFFFFF 8%,var(--s-card));
+--tint-orange:color-mix(in oklab,var(--c-orange) 20%,var(--s-card));
+}
+[data-theme] a{color:var(--t-1)}
+[data-theme] a:hover{color:var(--c-orange)}
+*:focus-visible{outline:var(--sp-0) solid var(--c-focus);outline-offset:var(--sp-0);border-radius:var(--r-1)}
+[data-ui-shell]{container-type:inline-size}
+[data-ui-skip]{position:absolute;left:-9999px;top:0;z-index:60}
+[data-ui-skip]:focus-visible{left:var(--sp-3);top:var(--sp-2)}
+[data-ui-shell] button[aria-disabled="true"]{cursor:not-allowed}
+[data-ui-shell] button[aria-disabled="true"]:hover{background:var(--s-sunk)}
+[data-ui-shell] button[aria-disabled="true"]:active{transform:none}
+[data-ui-nav-item][aria-current="page"]{background:var(--s-card);border-left-color:var(--t-1)}
+[data-ui-nav-item]{border-left-width:var(--tick)}
+[data-ui-collapsed="true"] [data-ui-rail]{flex-basis:var(--rail-w-min) !important}
+[data-ui-collapsed="true"] [data-ui-rail-label],
+[data-ui-collapsed="true"] [data-ui-group-label],
+[data-ui-collapsed="true"] [data-ui-badge-slot],
+[data-ui-collapsed="true"] [data-ui-unavailable],
+[data-ui-collapsed="true"] [data-ui-collapse-label]{display:none}
+[data-ui-collapsed="true"] [data-ui-nav-item]{justify-content:center !important;padding-left:0 !important;padding-right:0 !important;border-left-width:0 !important;border-right:var(--tick) solid transparent}
+[data-ui-collapsed="true"] [data-ui-nav-item][aria-current="page"]{border-right-color:var(--t-1)}
+[data-ui-collapsed="true"] [data-ui-collapse]{justify-content:center !important;padding-left:0 !important;padding-right:0 !important}
+/* Viewport thresholds are responsive conditions, not rendered sizes, so they are not on
+   the ladder. One header row needs roughly 1180px of container with the 287.1px rail;
+   reorder above that so an accidental wrap can never happen. */
+@container (max-width:1240px){
+[data-ui-search-field]{order:2;flex-basis:100% !important}
+[data-ui-header-actions]{order:1}
+}
+@container (max-width:1000px){
+[data-ui-rail]{flex-basis:var(--rail-w-min) !important}
+[data-ui-rail-label],[data-ui-group-label],[data-ui-badge-slot],[data-ui-unavailable],[data-ui-collapse-label]{display:none !important}
+[data-ui-nav-item]{justify-content:center !important;padding-left:0 !important;padding-right:0 !important;border-left-width:0 !important;border-right:var(--tick) solid transparent}
+[data-ui-nav-item][aria-current="page"]{border-right-color:var(--t-1)}
+[data-ui-collapse]{justify-content:center !important;padding-left:0 !important;padding-right:0 !important}
+[data-ui-kbd-hint]{display:none !important}
+[data-ui-route-title],[data-ui-route-divider]{display:none !important}
+}
+@container (max-width:720px){
+[data-ui-chrome]{display:none !important}
+[data-ui-screen]{padding:0 !important;background:var(--s-page) !important}
+[data-ui-mobile-nav]{display:flex !important}
+}
+/* Mobile destination switcher: rendered only below 720px, where the desktop chrome is
+   absent. A shallow header row plus a disclosure that opens a modal list. Hidden above
+   720px so it can never sit beside the rail. */
+[data-ui-mobile-nav]{display:none}
+/* Above the mobile threshold the dialog and scrim must never render, even if they were
+   opened at a narrow width and the shell then grew. Complement of the max-width:720px
+   rule above: 720 is mobile, 721 is desktop, no gap and no overlap under rounding. */
+@container (min-width:721px){[data-ui-mobile-scrim],[data-ui-mobile-dialog]{display:none !important}}
+[data-ui-mobile-list] button[aria-current="page"]{background:var(--s-card);border-left-color:var(--t-1)}
+/* Account dialog, additive. Scoped to [data-ui-account-*]; the shell rules above are
+   untouched. Desktop: upper right, under the identity control, 360 to 420px wide.
+   At or below 720px: a full width sheet within safe gutters. Height is bound to the
+   shell and the body scrolls inside. */
+[data-ui-account-dialog]{position:absolute;z-index:81;top:calc(var(--sp-3) + var(--ctl-h) + var(--sp-3));right:var(--sp-5);width:min(420px,calc(100% - (2 * var(--sp-5))));min-width:min(360px,calc(100% - (2 * var(--sp-5))));max-height:calc(100% - var(--sp-3) - var(--ctl-h) - var(--sp-3) - var(--sp-5) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;background:var(--s-card);border:var(--hair) solid var(--s-line-2);border-radius:var(--r-2);overflow:hidden}
+@container (max-width:720px){
+[data-ui-account-dialog]{top:calc(var(--sp-3) + env(safe-area-inset-top,0px));right:var(--sp-4);left:var(--sp-4);width:auto;min-width:0;max-height:calc(100% - var(--sp-3) - var(--sp-4) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+[data-ui-account-busy]{display:inline-block;animation:ui-account-spin .9s linear infinite}
+@keyframes ui-account-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){[data-ui-shell] *{transition-duration:0s !important;animation-duration:0s !important}}
+</style>
+<script src="_ds/NorthstarOps-design-system-DESIGN_SYSTEM_PROJECT_ID/_ds_bundle.js"></script>

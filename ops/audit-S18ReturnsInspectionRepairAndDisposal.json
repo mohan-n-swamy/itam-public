@@ -1,0 +1,69 @@
+{
+  "screen": "S18 Returns Inspection Repair And Disposal",
+  "file": "web/src/screens/generated/S18ReturnsInspectionRepairAndDisposal.tsx",
+  "claim": "The screen is INLINE — some sample content cannot be replaced by a subclass overriding methods, so it needs a design revision before it can be wired to live services.",
+  "verdict": "CONFIRMED (INLINE). Refutation attempt failed.",
+  "checkedAt": "2026-08-31",
+  "evidence": [
+    {
+      "line": 428,
+      "quoted": "Meera Raghavan",
+      "presentExactly": true,
+      "classification": "bare JSX literal child inside render(); no R(v,...)/T(v,...) hole; no method, getter or instance field supplies it"
+    },
+    {
+      "line": 1129,
+      "quoted": "Meera Raghavan (wipe-attestation operator)",
+      "presentExactly": true,
+      "classification": "bare JSX literal child inside render(); same as above"
+    },
+    {
+      "line": 1117,
+      "quoted": "22 August 2026, 14:20 IST (clock reading)",
+      "presentExactly": true,
+      "classification": "bare JSX literal child inside render(); the 'as at' clock is baked, not read from a clock"
+    },
+    {
+      "line": 452,
+      "quoted": "Slice: end of life records owned by Bengaluru, Metro Central hub ... As at 22 August 2026, 14:20 IST",
+      "presentExactly": true,
+      "classification": "literal subtitle prop on __DS.Card inside render(); not routed through vals"
+    },
+    {
+      "line": 1586,
+      "quoted": "Damage assessment, TAB-DEL-0044 / Assessed 21 August 2026. One asset, one assessment, attributable to a named person.",
+      "presentExactly": true,
+      "classification": "literal title and subtitle props on __DS.Card inside render()"
+    },
+    {
+      "line": 1601,
+      "quoted": "Reported by Ananya Sharma, home collection, on return. Inspected by Suresh Pillai, IT operations lead.",
+      "presentExactly": true,
+      "classification": "bare JSX literal child inside render()"
+    },
+    {
+      "line": 1676,
+      "quoted": "The policy excess is ₹25,000, above the assessed cost, so nothing was payable.",
+      "presentExactly": true,
+      "classification": "bare JSX literal child inside render()"
+    },
+    {
+      "line": 1641,
+      "quoted": "Evidence: quote SQ-2026-0912 and invoice INV-2025-2214",
+      "presentExactly": true,
+      "classification": "bare JSX literal child of an <a href=\"#\"> inside render()"
+    }
+  ],
+  "overridePathsExamined": {
+    "seed": "absent",
+    "data": "absent",
+    "render": "present (line 391); overriding it replaces the whole template, which is the design revision itself, not a content override",
+    "renderVals": "present (line 1847), called via DCLogic.vals() (dc-runtime.ts:194). Overridable, and it does supply topSub, queueSub, disposalFacts, damageCosts, damageCover and the log — but NONE of the eight literals above flow through it",
+    "get lane": "present (line 1734); overridable, drives queue/pane structure only",
+    "rowsFor": "present (line 1780); overridable, builds queue rows from module constants ITEMS/A/CUSTODY/BANDS",
+    "other methods": "selKey, choice, chip, dot, cell — styling/selection helpers, none produce the quoted strings",
+    "instanceFields": "state (line 1732) only; no data fields"
+    },
+  "methodRecoverablePortion": "Module constants (ITEMS, A, LANES, RAIL_GROUPS, CUSTODY, BANDS, REPAIR_ORDER, GRADES, ISSUES, METHODS, DEFINITIONS) reach text only via renderVals()/rowsFor()/get lane, so that content is overridable. Some date strings also live in renderVals (topSub line 1895, queueSub line 1906, disposalFacts line 2072). This does not rescue the eight literals above.",
+  "conclusion": "A subclass cannot change the header operator name, the baked attestation clock, the slice subtitle, or the damage-assessment card without rewriting render() — i.e. without a design revision. Per the tie-break rule (JSX literals directly in render() exist and block a subclass), the screen is INLINE."
+}

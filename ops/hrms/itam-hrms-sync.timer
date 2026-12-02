@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly ITAM hrms snapshot
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=60
+Unit=itam-hrms-sync.service
+
+[Install]
+WantedBy=timers.target

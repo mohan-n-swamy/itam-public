@@ -1,0 +1,15 @@
+[Unit]
+Description=ITAM hrms independent stale-success check
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/root/itam-app/sync.env
+ExecStart=/usr/bin/python3 /root/itam-app/ops/hrms/monitor.py
+TimeoutStartSec=30s
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/root/itam-app/state
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal

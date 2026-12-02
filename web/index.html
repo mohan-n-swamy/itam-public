@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The screens reference their assets relatively ("_ds/…", "assets/…"), the way they
+     sat beside them in the design directory. A base of "/" reproduces that resolution
+     against the mounts Fastify serves, so generated components keep the exact paths the
+     design wrote and nothing has to be rewritten at build time. -->
+<base href="/">
+<title>ITAM — All IT assets and operations, in one place.</title>
+</head>
+<body>
+<div id="dc-mount"></div>
+<script type="module" src="/src/app-entry.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "screen": "S36RetentionAndPurge",
+  "file": "web/src/screens/generated/S36RetentionAndPurge.tsx",
+  "verdict": "INLINE",
+  "confidence": "high",
+  "evidence": [
+    "No seed() or data() method exists on the class; the only data-bearing methods are renderVals(), groups(), governance()",
+    "renderVals() supplies only `classes`, `destroyRows`, `destroyHeading`, `destroyNote`, `runLabel`, `blockWord`, `blockNote`, `reason`, `onReason` — a small fraction of the screen",
+    "Header person literal in JSX: {\"Priya Nambiar\"} (line 79)",
+    "Baked date in JSX: \"As at 23 August 2026, 11:20 IST.\" (line 124), repeated lines 240, 724, 805, 1154, 1347, 1524, 1542, 1919",
+    "Counts as literals in JSX: {\"1,842\"} (line 296), {\"214\"} (line 337), {\"76\"}, {\"311\"}, {\"0\"}, \"1,842 archived documents\" (line 684), \"214 archived person records\" (line 765)",
+    "Queue table rows fully literal: 8 hard-coded rows starting line 273 ('Document content'), 314 ('Person reference'), 355, 402, 449, 493, 537, 581",
+    "Audit evidence rows fully literal inside {R(v,\" showAudit \") ? (<>...)} block: lines 1581-1717, e.g. \"22 August 2026, 17:14 IST\", \"Rohit Menon, IT operations lead\", \"Sandeep Iyer, IT operations\"",
+    "Open decision table literal owners: \"Priya Nambiar, Security, data protection\" (lines 1438, 1462), \"Rohit Menon, IT operations lead\" (lines 1486, 1510)",
+    "FIXTURE_PROPS (line 16) is module-level but never interpolated into rendered text — it is only read as this.props inside renderVals() line 2027, so the COPY rule does not fire"
+  ],
+  "sample_content": [
+    {"kind": "baked-date", "example": "\"As at 23 August 2026, 11:20 IST.\" (8 occurrences)", "reachable_by_subclass": false},
+    {"kind": "count-or-total", "example": "{\"1,842\"} / \"1,842 archived documents\" (lines 296, 684, 2033)", "reachable_by_subclass": false},
+    {"kind": "count-or-total", "example": "{\"214\"} / \"214 archived person records\" (lines 337, 765, 2034)", "reachable_by_subclass": false},
+    {"kind": "person-name", "example": "{\"Priya Nambiar\"} in the header (line 79)", "reachable_by_subclass": false},
+    {"kind": "person-name", "example": "\"Rohit Menon, IT operations lead.\" (lines 308, 1054, 1486, 1510)", "reachable_by_subclass": false},
+    {"kind": "person-name", "example": "\"Sandeep Iyer, IT operations\" in audit rows (line 1666)", "reachable_by_subclass": false},
+    {"kind": "other", "example": "8 fully literal expiry-queue rows ('Document content'/'Person reference'/'Terminal requests'/...) lines 273-623", "reachable_by_subclass": false},
+    {"kind": "other", "example": "5 literal audit-evidence rows with baked timestamps '22 August 2026, 17:14 IST' etc., lines 1581-1717", "reachable_by_subclass": false},
+    {"kind": "other", "example": "Open decisions D4-D7 with literal owners and blocking text, lines 1423-1517", "reachable_by_subclass": false},
+    {"kind": "review-vocabulary", "example": "\"Clock start not yet decided\" / \"No clock. Retained without end.\" / \"Never purgeable\" in the queue, lines 292-612", "reachable_by_subclass": false},
+    {"kind": "other", "example": "count-or-total literals \"Purges executed to date: None\" / \"Tombstone rows written: None\" (lines 1200-1222)", "reachable_by_subclass": false},
+    {"kind": "other", "example": "renderVals() counts are reachable: destroyRows/runLabel (e.g. \"Purge 1,842 document contents\") CAN be overridden via renderVals()", "reachable_by_subclass": true}
+  ],
+  "wiring_note": "A subclass can override renderVals() and replace the radio options, the destroy table rows, run/block labels, and nav groups — but the header identity, every 'As at 23 August 2026, 11:20 IST' timestamp, all queue counts (1,842 / 214 / 76 / 311), the entire 8-row expiry queue, the 5-row audit evidence table, and the D4-D7 owner table are string literals inside render()'s JSX. Reaching them means overriding render() itself, i.e. re-implementing the screen body. No seam exists (no seed()/data()); the class is a DCLogic subclass whose only overridable data surface is renderVals().",
+  "refutation_check": {
+    "checked_on": "2026-08-31",
+    "attempt": "Refute INLINE by finding a method whose override reaches the cited literals",
+    "verdict": "CONFIRMED (refutation failed)",
+    "notes": [
+      "Method inventory grep '^  [a-zA-Z_]*(' yields exactly: render (22), componentDidMount (1938), componentWillUnmount (1949), el (1950), ns (1951), redBadge (1953), degradedLabel (1957), activeLabel (1967), groups (1975), governance (2013), renderVals (2026). No seed(), no data().",
+      "dc-runtime.tsx:189-197 — DCLogic's only extension seams are vals() = {...props, ...renderVals()} consumed by render(); every dynamic cell in the JSX goes through R(v,...)/T(v,...) keys. The cited literals have no such key: they are bare JSX string children.",
+      "Verified line-by-line: \"Priya Nambiar\" header (79); \"As at 23 August 2026, 11:20 IST\" at 124, 240, 1542, 1919 plus 'read 23 August 2026, 11:20 IST' variants at 724, 805, 1154, 1347, 1524 (same baked timestamp, so the cited line list is substantively correct); counts 1,842 (296), 214 (337), 76 (472), 311 (516); expiry-queue row leads at 273 'Document content', 314 'Person reference', 355 'Terminal requests', 402 'Closed issues', 449 'Asset records', 493, 537, 581 — all literal JSX; audit rows '22 August 2026, 17:14 IST' (1584) and 'Sandeep Iyer, IT operations' (1666) inside the R(v,\" showAudit \") conditional — showAudit itself is overridable (renderVals 2061) but the row content is not; D4-D7 literal owners at 1438/1462/1486/1510.",
+      "FIXTURE_PROPS (16) confirmed never printed: grep shows its only consumption is this.props.defaultSanctionedClass === 'Class A, person reference' inside renderVals() (2027), used as an 'A'/'N' selector. COPY correctly does not fire.",
+      "Only a full render() override reaches the cited content — that is re-authoring the screen, not a data seam. Calibrated against S8ExceptionQueues.tsx, which does expose seed()/data() (lines 963, 1018), proving the seam exists in this codebase and is absent here."
+    ]
+  }
+}

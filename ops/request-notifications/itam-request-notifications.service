@@ -1,0 +1,13 @@
+[Unit]
+Description=ITAM private request notification delivery
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker exec itam-app node dist/jobs/request-notifications-run.js
+TimeoutStartSec=20min
+UMask=0077
+StandardOutput=journal
+StandardError=journal

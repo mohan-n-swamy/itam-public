@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root { font-family: Montserrat, system-ui, sans-serif; color: #f1fff8; background: #030806; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.itam-login { min-height: 100vh; position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; background: #030806; }
+.itam-login__backdrop { position: absolute; inset: 0; z-index: -2; background: #030806 url('/itam-login-rain.png') center / cover no-repeat; }
+.itam-login__wash { position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, rgba(3,9,7,.93) 0%, rgba(3,9,7,.78) 28%, rgba(3,9,7,.34) 56%, rgba(3,9,7,.08) 100%); }
+.itam-login__header { display: flex; align-items: center; gap: 1.25rem; padding: 2rem 3rem; color: #b2e8d7; font: 600 .72rem/1.4 ui-monospace, Menlo, monospace; letter-spacing: .06em; }
+.itam-login__header img { width: 154px; height: auto; }
+.itam-login__content { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.5rem; width: min(100%, 500px); padding: 2rem 3rem 4rem; }
+.itam-login__intro { display: flex; flex-direction: column; gap: .8rem; }
+.itam-login__rule { width: 64px; height: 3px; border-radius: 2px; background: #f7941d; }
+.itam-login__intro h1 { margin: 0; color: #fff; font-size: clamp(2.6rem, 6vw, 4.25rem); line-height: 1; letter-spacing: -.02em; }
+.itam-login__intro p { margin: 0; color: #d7efe5; font-size: 1.1rem; line-height: 1.5; }
+.itam-login__card { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.75rem; border: 1px solid rgba(178,232,215,.28); border-radius: 14px; background: rgba(7,18,14,.86); box-shadow: 0 18px 46px rgba(0,0,0,.5); backdrop-filter: blur(8px); }
+.itam-login__field { display: flex; flex-direction: column; gap: .45rem; }
+.itam-login__field label { color: #fff; font-size: .78rem; font-weight: 600; }
+.itam-login__field input { min-height: 48px; width: 100%; padding: 0 .9rem; border: 1px solid #55766a; border-radius: 6px; color: #fff; background: rgba(3,9,7,.68); font: 400 .92rem/1.4 Montserrat, sans-serif; }
+.itam-login__field input::placeholder { color: #9ab8ac; }
+.itam-login__field input:hover { border-color: #4dc9a1; }
+.itam-login__field input:focus { outline: none; border-color: #f7941d; box-shadow: 0 0 0 3px rgba(247,148,29,.35); }
+.itam-login__field input[aria-invalid='true'] { border-color: #ff8b8b; }
+.itam-login__field input:disabled { cursor: progress; opacity: .65; }
+.itam-login__hint, .itam-login__error, .itam-login__note { margin: 0; font-size: .72rem; line-height: 1.5; }
+.itam-login__hint, .itam-login__note { color: #b2cfc3; }
+.itam-login__error { color: #ffc9c9; }
+.itam-login__cta { display: flex; align-items: center; justify-content: center; gap: .65rem; min-height: 48px; border: 1px solid transparent; border-radius: 6px; color: #231703; background: #f7941d; font: 600 .92rem/1.35 Montserrat, sans-serif; cursor: pointer; }
+.itam-login__cta:hover:not(:disabled) { background: #ffa122; }
+.itam-login__cta:focus-visible { outline: 3px solid #b2e8d7; outline-offset: 3px; }
+.itam-login__cta:disabled { cursor: progress; opacity: .7; }
+.itam-login__spinner { width: 17px; height: 17px; border: 2px solid rgba(35,23,3,.35); border-top-color: #231703; border-radius: 50%; animation: itam-spin .7s linear infinite; }
+@keyframes itam-spin { to { transform: rotate(360deg); } }
+.itam-login__note strong { color: #fff; font-family: ui-monospace, Menlo, monospace; font-weight: 600; }
+.itam-login__footer { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding: 1.25rem 3rem; border-top: 1px solid rgba(255,255,255,.12); color: #9ab8ac; font-size: .72rem; line-height: 1.5; }
+.itam-login__footer a { color: #b2e8d7; }
+@media (max-width: 700px) { .itam-login__header, .itam-login__content, .itam-login__footer { padding-left: 1.25rem; padding-right: 1.25rem; } .itam-login__content { justify-content: center; } .itam-login__wash { background: rgba(3,9,7,.84); } }
+@media (prefers-reduced-motion: reduce) { .itam-login__spinner { animation-duration: 2.4s; } }

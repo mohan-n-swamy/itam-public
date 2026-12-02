@@ -1,0 +1,35 @@
+# Always run preflight first. The app is opt-in; restore starts only the database.
+services:
+  db:
+    image: ${POSTGRES_IMAGE:?required}
+    environment:
+      POSTGRES_USER: ${RESTORE_ADMIN:?required}
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/bootstrap_password
+    secrets: [bootstrap_password]
+    volumes:
+      - ${DATABASE_DIRECTORY:?required}:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d postgres']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  app:
+    profiles: [serve]
+    image: ${ITAM_IMAGE:?required}
+    env_file: ${RUNTIME_ENV_FILE:?required}
+    environment:
+      HOST: 0.0.0.0
+      PORT: '3000'
+      ITAM_DOCUMENT_ROOT: /var/lib/itam/documents
+    ports: ['127.0.0.1:${APP_PORT:?required}:3000']
+    volumes:
+      - ${DOCUMENT_DIRECTORY:?required}:/var/lib/itam/documents
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+secrets:
+  bootstrap_password:
+    file: ${BOOTSTRAP_PASSWORD_FILE:?required}
