@@ -1,5 +1,7 @@
 # ITAM Public — Hardware Custody & SaaS License Lifecycle Platform
 
+[![Start](https://github.com/mohan-n-swamy/itam-public/actions/workflows/start.yml/badge.svg)](https://github.com/mohan-n-swamy/itam-public/actions/workflows/start.yml)
+
 A modern TypeScript, Fastify, React 19, and PostgreSQL IT Asset Management (ITAM) and SaaS license lifecycle platform built on `xxyy` 4-digit integer state machines, an append-only custody movement ledger, HRMS joiner/leaver automation, and exact integer financial accounting.
 
 ![ITAM Public — Hardware Custody & SaaS License Lifecycle Platform Overview](docs/screens/overview.png)
@@ -17,16 +19,19 @@ Tracking laptops, mobile devices, peripherals, and SaaS seats in spreadsheets or
 - SaaS license assignment and automated idle/exit seat reclamation (`software-adapters.ts`, `provider-reclaim-sql.ts`).
 - Bulk procurement, multi-select approval workflows, QR tag reprint queues, and React 19 management console (`web/`).
 
-## Quickstart (Under 5 Minutes)
+## Quickstart
 
 ```bash
-git clone https://github.com/mohan-n-swamy/itam-public.git
-cd itam-public
-cp .env.example .env
-node bin/itam-demo.mjs                  # run zero-DB xxyy state & append-only custody ledger demo
-npm install && npx vitest run src/http/__tests__/money-routes.test.ts src/http/__tests__/intake-routes.test.ts
-npm run migrate && npm run dev:web      # apply PostgreSQL migrations and start UI
+git clone https://github.com/mohan-n-swamy/itam-public.git && cd itam-public && make start
 ```
+
+When it works, you see JSON custody ledger output from `bin/itam-demo.mjs` followed by the Vitest test summary (`2742 passed`).
+
+Prerequisites: Node.js 24+, `npm`, `make`.
+
+Next:
+- Apply a PostgreSQL migration wave with `npm run migrate -- <wave-number> [--dry-run]` (note that `ops/apply-migration.sh` runs `psql` over `ssh ops_host` against container `itam-db`; adapt it to point at your own PostgreSQL host first).
+- Start the web UI with `npm run dev:web`.
 
 ## Configure for Your Organization
 
