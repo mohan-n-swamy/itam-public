@@ -1,5 +1,7 @@
 # ITAM Public — Hardware Custody & SaaS License Lifecycle Platform
 
+[![Start](https://github.com/mohan-n-swamy/itam-public/actions/workflows/start.yml/badge.svg)](https://github.com/mohan-n-swamy/itam-public/actions/workflows/start.yml)
+
 A modern TypeScript, Fastify, React 19, and PostgreSQL IT Asset Management (ITAM) and SaaS license lifecycle platform built on `xxyy` 4-digit integer state machines, an append-only custody movement ledger, HRMS joiner/leaver automation, and exact integer financial accounting.
 
 ![ITAM Public — Hardware Custody & SaaS License Lifecycle Platform Overview](docs/screens/overview.png)
